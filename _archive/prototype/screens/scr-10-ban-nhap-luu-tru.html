@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCR-10 Bản nháp lưu trữ · Dayflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../index.html">← Mục lục prototype</a>
+    <h1>SCR-10 Bản nháp lưu trữ</h1>
+    <p class="meta-line">TN01 · F1.5 · Cài đặt → Bản nháp</p>
+  </div>
+  <button class="switch" id="traceSwitch" aria-pressed="false"><span class="knob"></span><b>Truy nguồn</b></button>
+</header>
+<main class="wrap">
+  <div class="device">
+    <div class="phone" id="phone" aria-label="Prototype SCR-10 Bản nháp lưu trữ"></div>
+    <div class="hint" id="hint">Ngày giả lập: thứ Bảy 28/11/2026, 10:30. Chọn trạng thái ở panel bên cạnh.</div>
+  </div>
+  <section class="panel" aria-label="Trạng thái và truy nguồn">
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pbody" id="pbody"></div>
+  </section>
+</main>
+<script>
+/* SCR-10 Bản nháp lưu trữ. Trạng thái lấy từ planning/01-danh-sach-man.md; mở bằng ?state=<key>. */
+window.SCREEN={id:'scr-10',title:'Bản nháp lưu trữ',flow:true,states:{
+ 'co-ban-nhap':{label:'Danh sách bản nháp, mới nhất trước',refs:['s344','s348','s38'],run(){UI.page='drafts'}},
+ 'vuot-xoa':{label:'Vuốt trái một bản nháp: lộ nút Xoá',refs:['s350'],run(){UI.page='drafts'},after(){const r=phone.querySelector('.page .row[data-swipe]'); if(r) r.style.transform='translateX(-88px)'}},
+ 'snackbar':{label:'Vừa xoá bản nháp: snackbar Hoàn tác',refs:['s350','x_draftdel'],why:'Chưa có mã MSG cho thông báo này.',run(){UI.page='drafts';const dr=S.archive.shift();snack('Đã xoá bản nháp','s350 x_draftdel',()=>{S.archive.unshift(dr)},null)}},
+ 'msg21':{label:'Khôi phục khi ô nhập đang có bản nháp khác: MSG-21',refs:['s349','s406'],run(){UI.page='drafts';S.draft={title:'Mua vé xe về quê dịp Tết',due:null,time:null,prio:0,labels:[],note:'',saved:'28/11 09:10'};const dr=S.archive[0];UI.dialog={text:'Ô nhập đang có bản nháp khác. Thay bằng bản nháp này? Bản nháp hiện tại sẽ được chuyển vào lưu trữ.',cancel:'Huỷ',ok:'Thay thế',t:'s406 s349',tn:'MSG-21',onok(){archiveDraft(S.draft);S.draft=null;S.archive=S.archive.filter(x=>x!==dr);UI.page=null;UI.add={title:dr.title,due:dr.due,time:dr.time,prio:dr.prio,labels:[...dr.labels],err:false,isDraft:true}}}}},
+ 'man-trong':{label:'Màn trống',refs:['s351'],run(){S.archive=[];UI.page='drafts'}}
+}};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

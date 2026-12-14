@@ -1,0 +1,21 @@
+/* Dayflow · Template Full Screen (tầng tpl-). Màn đẩy không Tab Bar: SCR-03, SCR-06, SCR-09, SCR-10, Cài đặt.
+   Chỉ dùng biến Semantic / Dimension / Typography trong tokens.css. Nhắc class tầng dưới (ds-, sf-) chỉ làm ngữ cảnh. */
+
+[class^="tpl-"], [class*=" tpl-"], [class^="tpl-"] *, [class*=" tpl-"] * { box-sizing: border-box; }
+
+.tpl-full-screen {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; flex: none;
+  width: 375px; height: 812px; border-radius: var(--radius-xl);
+  background: var(--color-background-canvas-default);
+  font-family: var(--font-family-sans); color: var(--color-content-neutral-strongest);
+}
+.tpl-full-screen__status { display: flex; align-items: center; justify-content: space-between; flex: none; height: 44px; padding: 0 28px; }
+.tpl-full-screen__status b { font: var(--font-weight-medium) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); }
+.tpl-full-screen__status small { font: var(--font-weight-medium) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); }
+.tpl-full-screen__header { flex: none; }
+.tpl-full-screen__content { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 0 var(--spacing-4) var(--spacing-6); }
+.tpl-full-screen__footer { flex: none; }
+.tpl-full-screen__overlay { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: flex-end; }
+.tpl-full-screen__notices, .tpl-full-screen__layer { display: contents; }
+:where(.tpl-full-screen__notices, .tpl-full-screen__layer) > * { pointer-events: auto; position: relative; }
+.tpl-full-screen__notices > .ds-snackbar { margin: 0 auto 110px; }

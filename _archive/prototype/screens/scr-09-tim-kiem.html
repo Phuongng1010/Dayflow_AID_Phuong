@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCR-09 Tìm kiếm · Dayflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../index.html">← Mục lục prototype</a>
+    <h1>SCR-09 Tìm kiếm</h1>
+    <p class="meta-line">TN03 · F3.3 · Màn riêng, tìm cả việc đã xong</p>
+  </div>
+  <button class="switch" id="traceSwitch" aria-pressed="false"><span class="knob"></span><b>Truy nguồn</b></button>
+</header>
+<main class="wrap">
+  <div class="device">
+    <div class="phone" id="phone" aria-label="Prototype SCR-09 Tìm kiếm"></div>
+    <div class="hint" id="hint">Ngày giả lập: thứ Bảy 28/11/2026, 10:30. Chọn trạng thái ở panel bên cạnh.</div>
+  </div>
+  <section class="panel" aria-label="Trạng thái và truy nguồn">
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pbody" id="pbody"></div>
+  </section>
+</main>
+<script>
+/* SCR-09 Tìm kiếm. Trạng thái lấy từ planning/01-danh-sach-man.md; mở bằng ?state=<key>. PRESET[...] là trạng thái mẫu dùng chung với artifact. */
+window.SCREEN={id:'scr-09',title:'Tìm kiếm',tn:3,flow:true,states:{
+ 'chua-nhap':{label:'CHUA_NHAP: gợi ý',why:'Bàn phím bật; "Gõ để tìm trong tất cả việc, kể cả việc đã xong"',refs:['k72','k199','k253','f145'],run(){PRESET['chua-nhap']()}},
+ 'co-ket-qua':{label:'CO_KET_QUA: 2 nhóm, tô từ khoá',why:'Gõ "khach" (không dấu) → khớp "Khách" ở tiêu đề và tên nhãn',refs:['k38','k39','k201','k255','k256','dk10','r165'],run(){PRESET['co-ket-qua']()}},
+ 'khop-ghi-chu':{label:'Khớp ở ghi chú',why:'Gõ "lms" → dòng phụ hiện đoạn ghi chú có phần khớp (UC-10 A2)',refs:['k210'],run(){PRESET['ghi-chu']()}},
+ 'loc-kem':{label:'Có lọc kèm',why:'Trạng thái: Chưa xong → ẩn nhóm Đã xong; có "Xoá lọc"',refs:['k254','k39','dk11','x_smenu'],run(){PRESET['loc-kem']()}},
+ 'khong-co-ket-qua':{label:'KHONG_CO_KET_QUA: MSG-20',why:'Nhắc lại từ khoá, chỉ một hướng đi',refs:['k209','k257','k300','dk12'],run(){PRESET['khong-co-ket-qua']()}}
+}};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+[
+  {"id":"t1","title":"Gửi báo cáo tuần cho chị Lan","note":"","due":"2026-11-27","time":null,"prio":3,"labels":["l1"],"status":"OPEN","created":"25/11 09:12","updated":"25/11 09:12","ord":1},
+  {"id":"t2","title":"Nộp bài tập lớn môn Kinh tế vi mô","note":"Nộp qua LMS, kèm file Excel số liệu.","due":"2026-11-28","time":"17:00","prio":3,"labels":["l2"],"status":"OPEN","created":"20/11 21:03","updated":"26/11 22:40","ord":2},
+  {"id":"t3","title":"Sửa banner theo góp ý của Khách A","note":"","due":"2026-11-28","time":"14:00","prio":2,"labels":["l4","l1"],"status":"OPEN","created":"27/11 16:20","updated":"27/11 16:20","ord":3},
+  {"id":"t4","title":"Gọi điện đặt lịch khám răng","note":"","due":"2026-11-28","time":null,"prio":0,"labels":["l3"],"status":"OPEN","created":"27/11 08:05","updated":"27/11 08:05","ord":4},
+  {"id":"t5","title":"Mua quà sinh nhật mẹ","note":"","due":"2026-11-30","time":null,"prio":1,"labels":["l3"],"status":"OPEN","created":"24/11 19:30","updated":"24/11 19:30","ord":5},
+  {"id":"t6","title":"Gửi hoá đơn tháng 11 cho Khách B","note":"","due":"2026-12-01","time":"09:00","prio":2,"labels":["l5"],"status":"OPEN","created":"26/11 10:00","updated":"26/11 10:00","ord":6},
+  {"id":"t7","title":"Ôn tập chương 3 trước buổi thi giữa kỳ","note":"Làm lại bài tập cuối chương, đọc slide tuần 6–8.","due":"2026-12-12","time":null,"prio":0,"labels":["l2"],"status":"OPEN","created":"22/11 20:15","updated":"22/11 20:15","ord":7},
+  {"id":"t8","title":"Đọc sách \"Thói quen nguyên tử\"","note":"","due":null,"time":null,"prio":0,"labels":[],"status":"OPEN","created":"18/11 22:00","updated":"18/11 22:00","ord":8},
+  {"id":"t9","title":"Lên ý tưởng cho dự án cá nhân về ứng dụng ghi chú giọng nói, tham khảo thêm 3 app tương tự và ghi lại điểm mạnh, điểm yếu của từng app","note":"","due":null,"time":null,"prio":1,"labels":[],"status":"OPEN","created":"15/11 23:10","updated":"15/11 23:10","ord":9},
+  {"id":"d1","title":"Trả lời email của thầy hướng dẫn","note":"","due":"2026-11-28","time":null,"prio":1,"labels":["l2"],"status":"DONE","doneDay":"2026-11-28","doneTime":"08:40","late":false,"created":"27/11 22:10","updated":"28/11 08:40","ord":-1},
+  {"id":"d2","title":"Gửi báo giá cho Khách B","note":"Bản PDF, hiệu lực 15 ngày.","due":"2026-11-26","time":null,"prio":2,"labels":["l5","l1"],"status":"DONE","doneDay":"2026-11-28","doneTime":"09:15","late":true,"created":"24/11 14:00","updated":"28/11 09:15","ord":-2},
+  {"id":"d3","title":"Đi chợ mua đồ cho cả tuần","note":"","due":"2026-11-27","time":null,"prio":0,"labels":["l3"],"status":"DONE","doneDay":"2026-11-27","doneTime":"19:20","late":false,"created":"26/11 21:00","updated":"27/11 19:20","ord":-3},
+  {"id":"d4","title":"Nộp đơn đăng ký học phần học kỳ 2","note":"","due":"2026-11-27","time":"09:00","prio":3,"labels":["l2"],"status":"DONE","doneDay":"2026-11-27","doneTime":"10:05","late":true,"created":"20/11 08:30","updated":"27/11 10:05","ord":-4},
+  {"id":"d5","title":"Cập nhật CV và portfolio","note":"","due":null,"time":null,"prio":0,"labels":[],"status":"DONE","doneDay":"2026-11-25","doneTime":"22:10","late":false,"created":"18/11 20:00","updated":"25/11 22:10","ord":-5},
+  {"id":"d6","title":"Hoàn thành slide thuyết trình nhóm","note":"","due":"2026-11-25","time":null,"prio":2,"labels":["l2"],"status":"DONE","doneDay":"2026-11-24","doneTime":"16:30","late":false,"created":"19/11 10:00","updated":"24/11 16:30","ord":-6}
+]

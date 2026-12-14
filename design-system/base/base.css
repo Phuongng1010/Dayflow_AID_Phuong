@@ -1,0 +1,284 @@
+/* Dayflow · Base (tầng ds-) — CSS component dùng chung, không mang nghiệp vụ Dayflow.
+   Quy ước: class .ds-<họ>, variant → data-<prop>="<giá trị>", element → .ds-<họ>__<tên>.
+   Chỉ dùng biến Semantic / Dimension / Typography / Shadow trong ../tokens/tokens.css, không đọc thẳng Primitive.
+   Không dùng class sf- / tpl- (tầng trên). Cần nạp sau tokens.css, trước snowflake/components/snowflake.css. */
+
+/* Kích thước là kích thước ngoài → border-box cho mọi phần tử của tầng Base */
+[class^="ds-"], [class*=" ds-"], [class^="ds-"] *, [class*=" ds-"] * { box-sizing: border-box; }
+
+.ds-icon { flex: none; display: block; }
+
+/* ───────── Button · type: primary|secondary|danger|text · state: default|pressed · disabled ───────── */
+.ds-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-2);
+  height: 48px; padding: 0 var(--spacing-5); border: 0; border-radius: var(--radius-full);
+  font: var(--font-weight-medium) var(--font-size-button-label-m)/var(--line-height-button-label-m) var(--font-family-sans);
+  cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  background: var(--color-background-accent-solid-default); color: var(--color-content-on-accent-default);
+}
+.ds-button[data-type="primary"]:hover { background: var(--color-background-accent-solid-hover); }
+.ds-button[data-type="primary"]:active,
+.ds-button[data-type="primary"][data-state="pressed"] { background: var(--color-background-accent-solid-pressed); }
+.ds-button[data-type="secondary"] { background: var(--color-background-neutral-subtle-default); color: var(--color-content-neutral-strongest); }
+.ds-button[data-type="danger"] { background: var(--color-background-negative-subtle-default); color: var(--color-content-negative-base); }
+.ds-button[data-type="text"] { background: transparent; color: var(--color-content-neutral-strongest); padding: 0 var(--spacing-3); }
+.ds-button:disabled { background: var(--color-background-solid-disabled); color: var(--color-content-disabled); cursor: default; }
+.ds-button[data-type="text"]:disabled { background: transparent; }
+.ds-button[data-full] { width: 100%; }
+
+/* ───────── Icon Button · type: primary|secondary|utility|contextual|ghost · selected ───────── */
+.ds-icon-button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--radius-full); cursor: pointer;
+  background: var(--color-background-neutral-subtle-default); color: var(--color-content-neutral-strongest);
+}
+.ds-icon-button[data-type="primary"] { width: 56px; height: 56px; background: var(--color-background-accent-solid-default); color: var(--color-content-on-accent-default); }
+.ds-icon-button[data-type="utility"] { background: var(--color-background-surface-default); }
+.ds-icon-button[data-type="contextual"] { background: var(--color-background-overlay-default); }
+.ds-icon-button[data-type="ghost"] { width: 44px; height: 44px; background: transparent; }
+.ds-icon-button[aria-pressed="true"] { background: var(--color-background-active-neutral-solid); color: var(--color-content-on-accent-default); }
+
+/* ───────── FAB · state: default|pressed ───────── */
+.ds-fab {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 56px; height: 56px; padding: 0; border: 0; border-radius: var(--radius-full); cursor: pointer;
+  background: var(--color-background-accent-solid-default); color: var(--color-content-on-accent-default);
+  box-shadow: var(--shadow-floating);
+}
+.ds-fab:active, .ds-fab[data-state="pressed"] { background: var(--color-background-accent-solid-pressed); }
+
+/* ───────── Checkbox · priority: high|medium|low|none · completion: open|checked|done ───────── */
+.ds-checkbox {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 40px; height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.ds-checkbox__circle {
+  display: flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: var(--radius-full);
+  border: var(--border-width-subtle) solid var(--color-border-support-neutral-solid);
+}
+.ds-checkbox[data-priority="high"] .ds-checkbox__circle { border-color: var(--color-border-support-red-solid); }
+.ds-checkbox[data-priority="medium"] .ds-checkbox__circle { border-color: var(--color-border-support-amber-solid); }
+.ds-checkbox[data-priority="low"] .ds-checkbox__circle { border-color: var(--color-border-support-blue-solid); }
+.ds-checkbox[data-completion="checked"] .ds-checkbox__circle { border: 0; background: var(--color-background-accent-solid-default); color: var(--color-content-on-accent-default); }
+.ds-checkbox[data-completion="done"] .ds-checkbox__circle { border: 0; background: var(--color-background-neutral-subtle-default); color: var(--color-content-neutral-strongest); }
+.ds-checkbox[data-completion="open"] .ds-icon { display: none; }
+.ds-checkbox:disabled { opacity: 0.4; cursor: default; }
+
+/* ───────── Switch · checked ───────── */
+.ds-switch {
+  display: inline-flex; align-items: center; flex: none;
+  width: 46px; height: 28px; padding: 2px; border: 0; border-radius: var(--radius-full); cursor: pointer;
+  background: var(--color-background-neutral-subtle-default);
+  transition: background .16s ease-out;
+}
+.ds-switch__knob {
+  width: 24px; height: 24px; border-radius: var(--radius-full);
+  background: var(--color-background-surface-raised); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  transition: transform .16s ease-out;
+}
+.ds-switch[aria-checked="true"] { background: var(--color-background-accent-solid-default); }
+.ds-switch[aria-checked="true"] .ds-switch__knob { transform: translateX(18px); }
+
+/* ───────── Chip · type: value|filter|label · filled · selected ───────── */
+.ds-chip {
+  display: inline-flex; align-items: center; gap: var(--spacing-1); flex: none;
+  height: 32px; padding: 0 var(--spacing-3); border-radius: var(--radius-full);
+  border: var(--border-width-subtle) solid transparent; background: transparent;
+  font: var(--font-weight-medium) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans);
+  color: var(--color-content-neutral-strongest); cursor: pointer; white-space: nowrap;
+}
+.ds-chip[data-type="value"]:not([data-filled]) { border-color: var(--color-border-support-neutral-solid); }
+.ds-chip[data-type="value"]:not([data-filled]) .ds-chip__label { color: var(--color-content-neutral-base); }
+.ds-chip[data-type="value"][data-filled] { background: var(--color-background-neutral-subtle-default); }
+.ds-chip[data-type="filter"] { background: var(--color-background-surface-raised); }
+.ds-chip[data-type="filter"][data-selected] { background: var(--color-background-active-neutral-solid); color: var(--color-content-on-accent-default); }
+.ds-chip[data-type="label"] {
+  height: 24px; padding: 0 var(--spacing-2); cursor: default;
+  font: var(--font-weight-medium) var(--font-size-caption)/var(--line-height-caption) var(--font-family-sans);
+  background: var(--color-background-support-sage-pale);
+}
+.ds-chip__remove { display: inline-flex; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+
+/* ───────── Color Dot · size: sm|md ───────── */
+.ds-color-dot { display: inline-block; flex: none; border-radius: var(--radius-full); }
+.ds-color-dot[data-size="sm"] { width: 8px; height: 8px; background: var(--color-content-neutral-base); }
+.ds-color-dot[data-size="md"] { width: 16px; height: 16px; background: var(--color-background-support-sage-pale); border: var(--border-width-subtle) solid var(--color-border-container-subtle); }
+
+/* ───────── Badge · type: count|dot ───────── */
+.ds-badge {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: 18px; height: 18px; padding: 0 var(--spacing-1); border-radius: var(--radius-full);
+  background: var(--color-background-surface-raised); box-shadow: var(--shadow-subtle);
+  font: var(--font-weight-medium) var(--font-size-caption)/var(--line-height-caption) var(--font-family-sans);
+  color: var(--color-content-neutral-strongest);
+}
+.ds-badge[data-type="dot"] { min-width: 8px; width: 8px; height: 8px; padding: 0; box-shadow: none; background: var(--color-background-accent-solid-default); }
+
+/* ───────── Text Field · type: default|search · state: default|focus · filled · status: none|error ───────── */
+.ds-text-field { display: flex; flex-direction: column; gap: var(--spacing-1); width: 100%; }
+.ds-text-field__label { font: var(--font-weight-medium) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); color: var(--color-content-neutral-base); }
+.ds-text-field__box {
+  display: flex; align-items: center; gap: var(--spacing-2);
+  min-height: 48px; padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-lg);
+  background: var(--color-background-neutral-pale-default);
+  outline: var(--border-width-focus) solid transparent; outline-offset: calc(-1 * var(--border-width-focus));
+}
+.ds-text-field__box:focus-within, .ds-text-field[data-state="focus"] .ds-text-field__box { outline-color: var(--color-focus-neutral-solid); }
+.ds-text-field[data-status="error"] .ds-text-field__box { outline-color: var(--color-border-negative-solid-default); }
+.ds-text-field__input {
+  flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; background: none; outline: none;
+  font: var(--font-weight-regular) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans);
+  color: var(--color-content-neutral-strongest);
+}
+.ds-text-field__input::placeholder { color: var(--color-content-disabled); }
+.ds-text-field__clear { display: inline-flex; padding: 0; border: 0; background: none; color: var(--color-content-neutral-strongest); cursor: pointer; }
+.ds-text-field:not([data-filled]) .ds-text-field__clear { display: none; }
+.ds-text-field__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); }
+.ds-field__helper { font: var(--font-weight-regular) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); color: var(--color-content-neutral-base); }
+.ds-field__helper[data-status="error"] { color: var(--color-content-negative-base); }
+.ds-field__counter { margin-left: auto; font: var(--font-weight-regular) var(--font-size-caption)/var(--line-height-caption) var(--font-family-sans); color: var(--color-content-neutral-base); }
+/* type=search */
+.ds-text-field[data-type="search"] { flex-direction: row; align-items: center; gap: var(--spacing-2); }
+.ds-text-field[data-type="search"] .ds-text-field__box { flex: 1; min-height: 44px; padding: var(--spacing-2) var(--spacing-3); border-radius: var(--radius-full); outline: none; }
+.ds-text-field__cancel {
+  padding: 0; border: 0; background: none; cursor: pointer; min-height: 44px;
+  font: var(--font-weight-medium) var(--font-size-button-label-m)/var(--line-height-button-label-m) var(--font-family-sans);
+  color: var(--color-content-neutral-strongest);
+}
+
+/* ───────── Bottom Sheet · showFooter ───────── */
+.ds-bottom-sheet {
+  display: flex; flex-direction: column; width: 100%; padding-bottom: var(--spacing-8);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--color-background-surface-default); box-shadow: var(--shadow-floating);
+}
+.ds-bottom-sheet__grabber { display: flex; align-items: center; justify-content: center; height: 20px; }
+.ds-bottom-sheet__grabber::before { content: ""; width: 36px; height: 4px; border-radius: var(--radius-full); background: var(--color-background-neutral-subtle-default); }
+.ds-bottom-sheet__header { display: flex; align-items: center; gap: var(--spacing-2); padding: var(--spacing-1) var(--spacing-2) var(--spacing-1) var(--spacing-5); }
+.ds-bottom-sheet__title { flex: 1; margin: 0; font: var(--font-weight-medium) var(--font-size-subheading)/var(--line-height-subheading) var(--font-family-sans); letter-spacing: var(--letter-spacing-subheading); color: var(--color-content-neutral-strongest); }
+.ds-bottom-sheet__done { min-width: 64px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: var(--font-weight-medium) var(--font-size-button-label-m)/var(--line-height-button-label-m) var(--font-family-sans); color: var(--color-content-neutral-strongest); }
+.ds-bottom-sheet__content { padding: var(--spacing-2) var(--spacing-5) var(--spacing-4); overflow: auto; }
+.ds-bottom-sheet__footer { padding: 0 var(--spacing-5); }
+.ds-bottom-sheet__footer .ds-button { width: 100%; }
+.ds-slot-placeholder { display: flex; align-items: center; justify-content: center; min-height: 160px; border-radius: var(--radius-md); background: var(--color-background-neutral-pale-default); font: var(--font-weight-regular) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); color: var(--color-content-neutral-base); }
+
+/* ───────── Date Picker · time: none|set · status: none|warning ───────── */
+.ds-date-picker { display: flex; flex-direction: column; gap: var(--spacing-2); width: 375px; max-width: 100%; padding: var(--spacing-4); border-radius: var(--radius-lg); background: var(--color-background-surface-default); }
+.ds-date-picker__shortcuts { display: flex; flex-direction: column; }
+.ds-date-picker__shortcut {
+  display: flex; align-items: center; gap: var(--spacing-3); padding: var(--spacing-3); border: 0; border-radius: var(--radius-md);
+  background: transparent; text-align: left; cursor: pointer; color: var(--color-content-neutral-strongest);
+}
+.ds-date-picker__shortcut[aria-selected="true"] { background: var(--color-background-neutral-pale-default); }
+.ds-date-picker__shortcut-label { flex: 1; font: var(--font-weight-regular) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); }
+.ds-date-picker__shortcut-date { font: var(--font-weight-regular) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); color: var(--color-content-neutral-base); }
+.ds-date-picker__shortcut:not([aria-selected="true"]) .ds-date-picker__check { display: none; }
+.ds-date-picker__month { display: flex; align-items: center; gap: var(--spacing-1); }
+.ds-date-picker__month-title { flex: 1; margin: 0; font: var(--font-weight-medium) var(--font-size-subheading)/var(--line-height-subheading) var(--font-family-sans); letter-spacing: var(--letter-spacing-subheading); color: var(--color-content-neutral-strongest); }
+.ds-date-picker__grid { display: grid; grid-template-columns: repeat(7, 40px); justify-content: space-between; row-gap: var(--spacing-1); }
+.ds-date-picker__weekday { display: flex; align-items: center; justify-content: center; height: 20px; font: var(--font-weight-regular) var(--font-size-caption)/var(--line-height-caption) var(--font-family-sans); color: var(--color-content-neutral-base); }
+.ds-date-picker__day {
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0;
+  border: var(--border-width-subtle) solid transparent; border-radius: var(--radius-full); background: transparent; cursor: pointer;
+  font: var(--font-weight-regular) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); color: var(--color-content-neutral-strongest);
+}
+.ds-date-picker__day[data-type="today"] { border-color: var(--color-border-support-neutral-solid); font-weight: var(--font-weight-medium); }
+.ds-date-picker__day[data-type="past"] { color: var(--color-content-neutral-base); }
+.ds-date-picker__day[data-type="outside"] { color: var(--color-content-disabled); }
+.ds-date-picker__day[aria-selected="true"] { border-color: transparent; background: var(--color-background-accent-solid-default); color: var(--color-content-on-accent-default); font-weight: var(--font-weight-medium); }
+.ds-date-picker__row { display: flex; align-items: center; gap: var(--spacing-3); padding: var(--spacing-3); font: var(--font-weight-regular) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); color: var(--color-content-neutral-strongest); }
+.ds-date-picker__row > span { flex: 1; }
+.ds-date-picker__time { display: flex; align-items: center; gap: var(--spacing-2); padding: 0 var(--spacing-4); font: var(--font-weight-regular) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); color: var(--color-content-neutral-base); }
+.ds-date-picker__note { display: flex; align-items: center; gap: var(--spacing-1); padding: var(--spacing-2) var(--spacing-3); border-radius: var(--radius-md); background: var(--color-background-warning-subtle-default); color: var(--color-content-warning-base); font: var(--font-weight-regular) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); }
+
+/* ───────── Menu · type: action|priority|sort|completed|completed-empty|detail ───────── */
+.ds-menu { display: flex; flex-direction: column; width: 260px; margin: 0; padding: var(--spacing-1); list-style: none; border-radius: var(--radius-md); background: var(--color-background-surface-raised); box-shadow: var(--shadow-floating); }
+.ds-menu__item {
+  display: flex; align-items: center; gap: var(--spacing-3); width: 100%; padding: var(--spacing-3); border: 0; border-radius: var(--radius-sm);
+  background: transparent; text-align: left; cursor: pointer; color: var(--color-content-neutral-strongest);
+  font: var(--font-weight-regular) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans);
+}
+.ds-menu__item:hover { background: var(--color-background-neutral-pale-default); }
+.ds-menu__item > span { flex: 1; }
+.ds-menu__item[data-type="danger"] > span { color: var(--color-content-negative-base); }
+.ds-menu__item:disabled { cursor: default; background: transparent; }
+.ds-menu__item:disabled > span { color: var(--color-content-disabled); }
+.ds-menu__divider { padding: var(--spacing-1) var(--spacing-3); }
+.ds-menu__divider::before { content: ""; display: block; height: 1px; background: var(--color-border-container-subtle); }
+
+/* ───────── Snackbar · action: undo|view|none ───────── */
+.ds-snackbar {
+  display: flex; align-items: center; gap: var(--spacing-2); width: 343px; max-width: 100%; min-height: 52px;
+  padding: var(--spacing-1) var(--spacing-2) var(--spacing-1) var(--spacing-4); border-radius: var(--radius-md);
+  background: var(--color-background-inverse-solid-default); box-shadow: var(--shadow-floating); color: var(--color-content-inverse-strongest);
+}
+.ds-snackbar[data-action="none"] { padding-right: var(--spacing-4); }
+.ds-snackbar__message { flex: 1; font: var(--font-weight-regular) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); }
+.ds-snackbar__countdown { display: flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: var(--radius-full); border: var(--border-width-focus) solid var(--color-content-inverse-strongest); font: var(--font-weight-medium) var(--font-size-caption)/var(--line-height-caption) var(--font-family-sans); }
+.ds-snackbar__action { height: 44px; padding: 0 var(--spacing-2); border: 0; background: none; cursor: pointer; color: inherit; font: var(--font-weight-medium) var(--font-size-button-label-m)/var(--line-height-button-label-m) var(--font-family-sans); }
+
+/* ───────── Dialog · type: destructive|confirm|alert ───────── */
+.ds-dialog { display: flex; flex-direction: column; gap: var(--spacing-2); width: 320px; max-width: 100%; padding: var(--spacing-6); border-radius: var(--radius-lg); background: var(--color-background-surface-raised); box-shadow: var(--shadow-floating); }
+.ds-dialog__title { margin: 0; font: var(--font-weight-medium) var(--font-size-heading-2)/var(--line-height-heading-2) var(--font-family-sans); letter-spacing: var(--letter-spacing-heading-2); color: var(--color-content-neutral-strongest); }
+.ds-dialog__body { margin: 0; font: var(--font-weight-regular) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); color: var(--color-content-neutral-base); }
+.ds-dialog__actions { display: flex; gap: var(--spacing-2); padding-top: var(--spacing-2); }
+.ds-dialog__actions .ds-button { flex: 1; }
+
+/* ───────── Section Header · tone: default|overdue · collapse: expanded|collapsed|static ───────── */
+.ds-section-header { display: flex; align-items: center; gap: var(--spacing-2); width: 100%; padding: var(--spacing-2) var(--spacing-1); border: 0; background: none; text-align: left; color: var(--color-content-neutral-strongest); }
+button.ds-section-header { cursor: pointer; }
+.ds-section-header__title { font: var(--font-weight-medium) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); }
+.ds-section-header[data-tone="overdue"] .ds-section-header__title { color: var(--color-content-negative-base); }
+.ds-section-header__count { display: inline-flex; align-items: center; height: 20px; padding: 0 var(--spacing-2); border-radius: var(--radius-full); background: var(--color-background-neutral-pale-default); font: var(--font-weight-medium) var(--font-size-caption)/var(--line-height-caption) var(--font-family-sans); color: var(--color-content-neutral-base); }
+.ds-section-header__chevron { margin-left: auto; }
+.ds-section-header[data-collapse="collapsed"] .ds-section-header__chevron { color: var(--color-content-neutral-base); }
+
+/* ───────── Skeleton Bar ───────── */
+.ds-skeleton-bar { display: block; height: 12px; border-radius: var(--radius-full); background: var(--color-background-neutral-subtle-default); }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-skeleton-bar { animation: ds-pulse 1.4s ease-in-out infinite; }
+  @keyframes ds-pulse { 50% { opacity: .55; } }
+}
+
+/* ───────── Skeleton List · rows (chuyển từ Snowflake tn03) ───────── */
+.ds-skeleton-list { display: flex; flex-direction: column; gap: var(--spacing-2); width: 100%; }
+.ds-skeleton-list__row { display: flex; align-items: center; gap: var(--spacing-3); padding: var(--spacing-4) var(--spacing-4) var(--spacing-4) var(--spacing-3); border-radius: var(--radius-md); background: var(--color-background-surface-default); }
+.ds-skeleton-list__circle { flex: none; width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--color-background-neutral-subtle-default); }
+.ds-skeleton-list__lines { flex: 1; display: flex; flex-direction: column; gap: var(--spacing-2); }
+
+/* ───────── Option (dòng chọn có ô tích; Label Combobox, Multi-Select List dùng) ───────── */
+.ds-option {
+  display: flex; align-items: center; gap: var(--spacing-2); width: 100%; height: 40px; padding: 0 var(--spacing-2) 0 0; border: 0; background: none;
+  text-align: left; cursor: pointer; font: var(--font-weight-regular) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); color: var(--color-content-neutral-strongest);
+}
+.ds-option > span:last-child { flex: 1; }
+.ds-option:disabled { cursor: default; }
+.ds-option:disabled .ds-checkbox { opacity: .4; }
+.ds-option:disabled > span:last-child { color: var(--color-content-disabled); }
+.ds-option .ds-checkbox { pointer-events: none; }
+
+/* ───────── Color Swatch · selected · size: row (chuyển từ Snowflake tn01) ───────── */
+.ds-color-swatch { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; padding: 0; border-radius: var(--radius-full); border: var(--border-width-subtle) solid var(--color-border-container-subtle); background: var(--color-background-support-sage-pale); cursor: pointer; color: var(--color-content-neutral-strongest); }
+.ds-color-swatch[data-size="row"] { width: 28px; height: 28px; }
+.ds-color-swatch:not([aria-checked="true"]) .ds-icon { display: none; }
+
+/* ───────── Keyboard (giả lập iOS, chuyển từ Snowflake chung) ───────── */
+.ds-keyboard { display: flex; flex-direction: column; align-items: center; gap: 11px; width: 100%; padding: var(--spacing-2) var(--spacing-1) 34px; background: var(--color-background-neutral-subtle-default); position: relative; }
+.ds-keyboard__row { display: flex; gap: 6px; }
+.ds-keyboard__key { display: flex; align-items: center; justify-content: center; width: 32px; height: 42px; border-radius: var(--radius-md); background: var(--color-background-surface-raised); font: var(--font-weight-regular) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); color: var(--color-content-neutral-strongest); }
+.ds-keyboard__key[data-w="m"] { width: 44px; }
+.ds-keyboard__key[data-w="l"] { width: 80px; }
+.ds-keyboard__key[data-w="xl"] { width: 180px; }
+.ds-keyboard__key[data-accent] { background: var(--color-background-accent-solid-default); color: var(--color-content-on-accent-default); }
+
+/* ───────── Scrim (nền tối sau sheet, dialog) · tone dim|clear ───────── */
+.ds-scrim { position: absolute; inset: 0; background: rgb(28 30 27 / 0.32); }
+.ds-scrim[data-tone="clear"] { background: transparent; }
+
+/* Focus chung */
+.ds-button:focus-visible, .ds-icon-button:focus-visible, .ds-fab:focus-visible, .ds-checkbox:focus-visible,
+.ds-switch:focus-visible, .ds-chip:focus-visible, .ds-menu__item:focus-visible,
+.ds-date-picker__day:focus-visible, .ds-date-picker__shortcut:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-neutral-solid); outline-offset: 2px;
+}

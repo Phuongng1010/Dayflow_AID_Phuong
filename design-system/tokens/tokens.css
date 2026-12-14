@@ -1,0 +1,176 @@
+/* Dayflow · Design tokens
+   Code là nguồn duy nhất (gốc chuyển từ Figma ngày 12/12/2026, nay không dùng Figma). 4 nhóm:
+   Primitive · Semantic · Dimension · Typography, 1 mode (Light). Effect style: shadow/subtle, shadow/floating.
+   Quy tắc tên: theo tầng, "/" → "-", chữ thường.
+     Color/Background/Accent/Solid/Default → --color-background-accent-solid-default
+     neutral/neutral-900                   → --neutral-900
+     radius/radius-md                      → --radius-md
+     Typography/Font-Size/Body-Base        → --font-size-body-base
+   Component chỉ dùng tầng Semantic + Dimension + Typography, không gọi thẳng Primitive. */
+
+:root {
+  /* ───────── Primitive ───────── */
+  --neutral-50: #FAFAF8;
+  --neutral-100: #F4F3F1;
+  --neutral-200: #EAEAE7;
+  --neutral-300: #E4E4E0;
+  --neutral-400: #DADAD6;
+  --neutral-500: #92948C;
+  --neutral-600: #7C7E77;
+  --neutral-700: #62645E;
+  --neutral-800: #363934;
+  --neutral-900: #1C1E1B;
+  --neutral-950: #080908;
+  --sage-100: #DFE8CD;
+  --blue-50: #DFE7F4;
+  --blue-100: #D4E0F6;
+  --blue-700: #355F9E;
+  --lavender-50: #EAE5EF;
+  --lavender-100: #E6DDF2;
+  --cream-100: #F1EAD8;
+  --mint-100: #DFEBE3;
+  --mint-800: #356B4A;
+  --red-100: #F6E3DF;
+  --red-800: #A8382A;
+  --amber-100: #F3EAD6;
+  --amber-800: #8A5A0B;
+  --peach-100: #F6DFD2;
+  --rose-100: #F3D9DF;
+  --cyan-100: #D3EBF0;
+  --yellow-100: #F3EDC4;
+  --indigo-100: #DCD8F3;
+  --sand-100: #E9E1D6;
+  --base-white: #FFFFFF;
+  --base-black: #000000;
+  --base-white-40: rgb(255 255 255 / 0.4);
+  --base-white-70: rgb(255 255 255 / 0.7);
+  --base-black-6: rgb(0 0 0 / 0.06);
+
+  /* ───────── Semantic · Background ───────── */
+  --color-background-canvas-default: var(--neutral-100);
+  --color-background-surface-default: var(--neutral-50);
+  --color-background-surface-glass: var(--base-white-40);
+  --color-background-surface-raised: var(--base-white);
+  --color-background-overlay-default: var(--base-white-70);
+  --color-background-accent-solid-default: var(--neutral-900);
+  --color-background-accent-solid-hover: var(--neutral-800);
+  --color-background-accent-solid-pressed: var(--neutral-950);
+  --color-background-neutral-subtle-default: var(--neutral-300);
+  --color-background-neutral-pale-default: var(--neutral-200);
+  --color-background-inverse-solid-default: var(--neutral-900);
+  --color-background-solid-disabled: var(--neutral-400);
+  --color-background-container: var(--lavender-50);
+  --color-background-active-neutral-solid: var(--neutral-900);
+  --color-background-active-neutral-subtle: var(--base-white);
+  --color-background-positive-subtle-default: var(--mint-100);
+  --color-background-negative-subtle-default: var(--red-100);
+  --color-background-warning-subtle-default: var(--amber-100);
+  --color-background-info-subtle-default: var(--blue-50);
+  /* Support · 12 màu nhãn (BR-05) + nền pastel nội dung */
+  --color-background-support-sage-pale: var(--sage-100);
+  --color-background-support-blue-pale: var(--blue-100);
+  --color-background-support-lavender-pale: var(--lavender-100);
+  --color-background-support-cream-pale: var(--cream-100);
+  --color-background-support-mint-pale: var(--mint-100);
+  --color-background-support-peach-pale: var(--peach-100);
+  --color-background-support-rose-pale: var(--rose-100);
+  --color-background-support-cyan-pale: var(--cyan-100);
+  --color-background-support-yellow-pale: var(--yellow-100);
+  --color-background-support-indigo-pale: var(--indigo-100);
+  --color-background-support-sand-pale: var(--sand-100);
+  --color-background-support-neutral-pale: var(--neutral-300);
+
+  /* ───────── Semantic · Content (chữ + icon) ───────── */
+  --color-content-neutral-strongest: var(--neutral-900);
+  --color-content-neutral-base: var(--neutral-700);
+  --color-content-disabled: var(--neutral-500); /* R2: chỉ cho chữ disabled/trang trí */
+  --color-content-on-accent-default: var(--base-white);
+  --color-content-inverse-strongest: var(--base-white);
+  --color-content-positive-base: var(--mint-800);
+  --color-content-negative-base: var(--red-800);
+  --color-content-warning-base: var(--amber-800);
+  --color-content-info-base: var(--blue-700);
+  --color-content-support-red-base: var(--red-800);
+  --color-content-support-amber-base: var(--amber-800);
+  --color-content-support-blue-base: var(--blue-700);
+  --color-content-support-neutral-base: var(--neutral-700);
+
+  /* ───────── Semantic · Border, Focus ───────── */
+  --color-border-container-subtle: var(--base-black-6);
+  --color-border-negative-solid-default: var(--red-800);
+  --color-border-support-red-solid: var(--red-800);
+  --color-border-support-amber-solid: var(--amber-800);
+  --color-border-support-blue-solid: var(--blue-700);
+  --color-border-support-neutral-solid: var(--neutral-600);
+  --color-focus-neutral-solid: var(--neutral-900);
+
+  /* ───────── Dimension ───────── */
+  --radius-none: 0px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-full: 999px;
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --border-width-subtle: 1px;
+  --border-width-focus: 2px;
+
+  /* ───────── Typography ───────── */
+  --font-family-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-size-caption: 12px;
+  --font-size-body-small: 13px;
+  --font-size-button-label-m: 14px;
+  --font-size-body-base: 15px;
+  --font-size-subheading: 16px;
+  --font-size-heading-2: 22px;
+  --font-size-heading-1: 34px;
+  --font-size-display-2: 36px;
+  --font-size-display-1: 64px;
+  --line-height-caption: 16px;
+  --line-height-button-label-m: 17px;
+  --line-height-body-small: 18px;
+  --line-height-subheading: 21px;
+  --line-height-body-base: 22px;
+  --line-height-heading-2: 26px;
+  --line-height-heading-1: 37px;
+  --line-height-display-2: 40px;
+  --line-height-display-1: 64px;
+  --letter-spacing-display-1: -2.56px;
+  --letter-spacing-display-2: -1.08px;
+  --letter-spacing-heading-1: -1.36px;
+  --letter-spacing-heading-2: -0.44px;
+  --letter-spacing-subheading: -0.16px;
+  --letter-spacing-body-base: 0px;
+  --letter-spacing-body-small: 0px;
+  --letter-spacing-caption: 0px;
+  --letter-spacing-button-label-m: 0px;
+
+  /* ───────── Effect style ───────── */
+  --shadow-subtle: 0 2px 8px rgb(0 0 0 / 0.03);
+  --shadow-floating: 0 4px 16px rgb(0 0 0 / 0.06);
+}
+
+/* ───────── Text style (Display, Heading, Body, Caption, Button-Label/M) ───────── */
+.text-display-1 { font: var(--font-weight-regular) var(--font-size-display-1)/var(--line-height-display-1) var(--font-family-sans); letter-spacing: var(--letter-spacing-display-1); }
+.text-display-2 { font: var(--font-weight-regular) var(--font-size-display-2)/var(--line-height-display-2) var(--font-family-sans); letter-spacing: var(--letter-spacing-display-2); }
+.text-heading-1 { font: var(--font-weight-regular) var(--font-size-heading-1)/var(--line-height-heading-1) var(--font-family-sans); letter-spacing: var(--letter-spacing-heading-1); }
+.text-heading-2 { font: var(--font-weight-medium) var(--font-size-heading-2)/var(--line-height-heading-2) var(--font-family-sans); letter-spacing: var(--letter-spacing-heading-2); }
+.text-subheading { font: var(--font-weight-medium) var(--font-size-subheading)/var(--line-height-subheading) var(--font-family-sans); letter-spacing: var(--letter-spacing-subheading); }
+.text-body-base { font: var(--font-weight-regular) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); }
+.text-body-base-medium { font: var(--font-weight-medium) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); }
+.text-body-small { font: var(--font-weight-regular) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); }
+.text-body-small-medium { font: var(--font-weight-medium) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); }
+.text-caption { font: var(--font-weight-regular) var(--font-size-caption)/var(--line-height-caption) var(--font-family-sans); }
+.text-caption-medium { font: var(--font-weight-medium) var(--font-size-caption)/var(--line-height-caption) var(--font-family-sans); }
+.text-button-label-m { font: var(--font-weight-medium) var(--font-size-button-label-m)/var(--line-height-button-label-m) var(--font-family-sans); }

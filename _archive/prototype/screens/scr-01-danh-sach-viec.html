@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCR-01 Danh sách việc · Dayflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../index.html">← Mục lục prototype</a>
+    <h1>SCR-01 Danh sách việc</h1>
+    <p class="meta-line">TN03 · F1.2, F2.1, F3.1, F3.2 · Hôm nay · Sắp tới · Tất cả, các màn trống, lọc</p>
+  </div>
+  <button class="switch" id="traceSwitch" aria-pressed="false"><span class="knob"></span><b>Truy nguồn</b></button>
+</header>
+<main class="wrap">
+  <div class="device">
+    <div class="phone" id="phone" aria-label="Prototype SCR-01 Danh sách việc"></div>
+    <div class="hint" id="hint">Ngày giả lập: thứ Bảy 28/11/2026, 10:30. Chọn trạng thái ở panel bên cạnh.</div>
+  </div>
+  <section class="panel" aria-label="Trạng thái và truy nguồn">
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pbody" id="pbody"></div>
+  </section>
+</main>
+<script>
+/* SCR-01 Danh sách việc. Trạng thái lấy từ planning/01-danh-sach-man.md; mở bằng ?state=<key>. PRESET[...] là trạng thái mẫu dùng chung với artifact. */
+window.SCREEN={id:'scr-01',title:'Danh sách việc',tn:3,flow:true,states:{
+ 'co-du-lieu':{label:'CO_DU_LIEU · Hôm nay',why:'Nhóm Quá hạn trên cùng, rồi Hôm nay; badge số việc',refs:['k31','k66','k105','k40','r115'],run(){PRESET['co-du-lieu']()}},
+ 'sap-toi':{label:'Sắp tới',why:'Nhóm theo từng ngày trong 7 ngày, rồi "Sau này"',refs:['k33','r127'],run(){PRESET['sap-toi']()}},
+ 'tat-ca':{label:'Tất cả',why:'Quá hạn · Có hạn · Không có hạn',refs:['k34','r129'],run(){PRESET['tat-ca']()}},
+ 'dang-tai':{label:'DANG_TAI · skeleton',why:'Skeleton 3 dòng khi đọc dữ liệu quá 300 ms (giữ nguyên để xem)',refs:['k63'],run(){UI.loading=true}},
+ 'trong-lan-dau':{label:'TRONG_LAN_DAU · MSG-15',why:'App chưa từng có việc; nút "Thêm việc đầu tiên" mở Thêm nhanh',refs:['k64','k113','k295','r119'],run(){PRESET['trong-lan-dau']()}},
+ 'trong-hom-nay':{label:'TRONG_DA_XONG · Hôm nay · MSG-16',why:'Bạn đã xong hết việc hôm nay!',refs:['k65','k296','h109'],run(){PRESET['trong-da-xong']()}},
+ 'trong-sap-toi':{label:'TRONG_DA_XONG · Sắp tới · MSG-17',refs:['k65','k297'],run(){PRESET['trong-sap-toi']()}},
+ 'trong-tat-ca':{label:'TRONG_DA_XONG · Tất cả · MSG-18',refs:['k65','k298'],run(){PRESET['trong-tat-ca']()}},
+ 'dang-loc':{label:'DANG_LOC · hàng chip',why:'Chip ghi tên giá trị, mỗi chip có ✕, cuối là "Xoá lọc"; nút Lọc có chấm',refs:['k67','k231','k220','dl9','dl10'],run(){PRESET['dang-loc']()}},
+ 'loc-khong-co':{label:'LOC_KHONG_CO · MSG-19',why:'Không việc nào khớp bộ lọc → nút "Xoá lọc"',refs:['k68','k299','k165'],run(){PRESET['loc-khong-co']()}},
+ 'theo-uu-tien':{label:'Sắp xếp Theo ưu tiên',why:'Bỏ nhóm theo ngày, giữ nhóm Quá hạn',refs:['k36','ds14','x_sortgroup'],run(){PRESET['theo-uu-tien']()}},
+ 'qua-han-thu-gon':{label:'Nhóm Quá hạn thu gọn',why:'> 5 việc quá hạn → thu gọn mặc định; chạm tiêu đề để mở, nhớ theo tab',refs:['k32','k232','r188'],run(){PRESET['qua-han-thu-gon']()}},
+ 'badge-99':{label:'Badge Hôm nay "99+"',why:'Thêm 100 việc quá hạn',refs:['k40','r117'],run(){addOverdue(100)}},
+ 'dang-hoan-thanh':{label:'Dòng việc DANG_HOAN_THANH',why:'Ô đầy, gạch ngang, giữ 1 giây (giả lập giữ 4 giây)',refs:['h32','h57','f99'],run(){PRESET['dang-hoan-thanh']()}},
+ 'vuot-phai':{label:'Vuốt phải: nền xanh "Xong"',why:'Quá 40% chiều rộng thì hoàn thành',refs:['h209','h31'],after(){const r=phone.querySelector('.row-wrap[data-rid="t4"] .row'); if(r){ r.parentElement.classList.add('dir-r'); r.style.transform='translateX(150px)'; }}},
+ 'vuot-xoa':{label:'Vuốt trái: nút Xoá đỏ',refs:['s224','s284','f66','dx9'],after(){const r=phone.querySelector('.row[data-swipe]'); if(r) r.style.transform='translateX(-88px)'}},
+ 'snackbar-xoa':{label:'Vừa xoá: snackbar MSG-08 · Hoàn tác',refs:['s226','s404','s355','s42'],run(){deleteTask('t3','list')}},
+ 'msg03':{label:'Việc mới thuộc danh sách khác: MSG-03 · Xem',refs:['s132','s399','p129'],run(){makeTask({title:'Gửi hồ sơ xin học bổng',due:addDays(TODAY,3),time:null,prio:0,labels:[]}); toast('Đã thêm vào Sắp tới','s399 s132 p129','upcoming')}}
+}};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

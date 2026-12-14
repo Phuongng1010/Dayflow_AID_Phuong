@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCR-04 Chọn hạn · Dayflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../index.html">← Mục lục prototype</a>
+    <h1>SCR-04 Chọn hạn</h1>
+    <p class="meta-line">TN01 · F1.1 bước 3 · bottom sheet mở từ Thêm nhanh hoặc Chi tiết</p>
+  </div>
+  <button class="switch" id="traceSwitch" aria-pressed="false"><span class="knob"></span><b>Truy nguồn</b></button>
+</header>
+<main class="wrap">
+  <div class="device">
+    <div class="phone" id="phone" aria-label="Prototype SCR-04 Chọn hạn"></div>
+    <div class="hint" id="hint">Ngày giả lập: thứ Bảy 28/11/2026, 10:30. Chọn trạng thái ở panel bên cạnh.</div>
+  </div>
+  <section class="panel" aria-label="Trạng thái và truy nguồn">
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pbody" id="pbody"></div>
+  </section>
+</main>
+<script>
+/* SCR-04 Chọn hạn. Trạng thái lấy từ planning/01-danh-sach-man.md; mở bằng ?state=<key>. */
+window.SCREEN={id:'scr-04',title:'Chọn hạn',flow:true,states:{
+ 'chua-co-han':{label:'Chưa có hạn: không hiện "Bỏ hạn"',refs:['s316','s320','s321','s323'],run(){S.tab='all';openAdd();UI.add.title='Đọc xong chương 4';openDue('add')}},
+ 'co-han':{label:'Đang có hạn: hiện "Bỏ hạn"',refs:['s323','s296'],run(){openAdd();UI.add.title='Đọc xong chương 4';openDue('add')}},
+ 'ngay-da-qua':{label:'Chọn ngày đã qua: ghi chú "Việc sẽ hiện là quá hạn"',refs:['s321','s35','p202'],run(){openAdd();UI.add.title='Đọc xong chương 4';openDue('add');UI.picker.due=addDays(TODAY,-3)}},
+ 'co-gio':{label:'Bật "Thêm giờ"',refs:['s322','s35'],run(){openAdd();UI.add.title='Đọc xong chương 4';openDue('add');UI.picker.time='17:00'}},
+ 'cuoi-tuan':{label:'Lối tắt "Cuối tuần" khi hôm nay là thứ Bảy',refs:['s320','x_weekend'],why:'Chưa chốt nên chọn ngày nào; xem Đối chiếu.',run(){openAdd();UI.add.title='Dọn tủ quần áo';openDue('add');UI.picker.due=weekendDate()}},
+ 'tu-chi-tiet':{label:'Mở từ Chi tiết việc',refs:['s310'],run(){openDetail('t5');openDue('detail')}}
+}};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

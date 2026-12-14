@@ -1,0 +1,12 @@
+/* Dayflow · Template Bottom Sheet (tầng tpl-). Lớp sheet đè lên màn nền: SCR-02, SCR-04, SCR-05, SCR-08.
+   Đặt trong slot overlay của Tab Screen / Full Screen: phủ cả máy, sheet neo đáy, Scrim (Base) tự đặt position: absolute.
+   Slot bọc trong display: contents → giữ đúng bố cục cột neo đáy: thông báo → sheet → bàn phím. */
+
+[class^="tpl-"], [class*=" tpl-"], [class^="tpl-"] *, [class*=" tpl-"] * { box-sizing: border-box; }
+
+.tpl-bottom-sheet { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: auto; }
+.tpl-bottom-sheet__notices, .tpl-bottom-sheet__sheet, .tpl-bottom-sheet__below { display: contents; }
+:where(.tpl-bottom-sheet__notices, .tpl-bottom-sheet__sheet, .tpl-bottom-sheet__below) > * { position: relative; }
+.tpl-bottom-sheet__notices > .ds-snackbar { margin: 0 auto 110px; }
+/* Sheet cao hơn màn thì chừa thanh trạng thái, cuộn bên trong */
+.tpl-bottom-sheet__sheet > .ds-bottom-sheet { max-height: calc(100% - 44px); }

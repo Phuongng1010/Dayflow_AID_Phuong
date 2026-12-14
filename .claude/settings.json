@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/sources/**)",
+      "Write(/sources/**)",
+      "Edit(/**/_generated/**)",
+      "Write(/**/_generated/**)"
+    ]
+  }
+}

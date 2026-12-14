@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCR-08 Bộ lọc & sắp xếp · Dayflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../index.html">← Mục lục prototype</a>
+    <h1>SCR-08 Bộ lọc & sắp xếp</h1>
+    <p class="meta-line">TN03 · F3.1, F3.2 · Bottom sheet mở từ nút Lọc hoặc nút "Theo hạn"</p>
+  </div>
+  <button class="switch" id="traceSwitch" aria-pressed="false"><span class="knob"></span><b>Truy nguồn</b></button>
+</header>
+<main class="wrap">
+  <div class="device">
+    <div class="phone" id="phone" aria-label="Prototype SCR-08 Bộ lọc & sắp xếp"></div>
+    <div class="hint" id="hint">Ngày giả lập: thứ Bảy 28/11/2026, 10:30. Chọn trạng thái ở panel bên cạnh.</div>
+  </div>
+  <section class="panel" aria-label="Trạng thái và truy nguồn">
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pbody" id="pbody"></div>
+  </section>
+</main>
+<script>
+/* SCR-08 Bộ lọc & sắp xếp. Trạng thái lấy từ planning/01-danh-sach-man.md; mở bằng ?state=<key>. PRESET[...] là trạng thái mẫu dùng chung với artifact. */
+window.SCREEN={id:'scr-08',title:'Bộ lọc & sắp xếp',tn:3,flow:true,states:{
+ 'chua-chon':{label:'Chưa chọn',why:'Mặc định không chọn gì = không lọc; sắp xếp Theo hạn',refs:['k153','k242','k243','k244','dl12'],run(){PRESET['loc-chua-chon']()}},
+ 'da-chon':{label:'Đã chọn nhãn + ưu tiên',why:'Khách A, Khách B (HOẶC) và Trung bình (VÀ) → "Xem {n} việc" cập nhật ngay',refs:['k37','k155','k246','f131'],run(){PRESET['loc-da-chon']()}},
+ 'xem-0':{label:'"Xem 0 việc"',why:'Hôm nay không có việc nào của Khách B; nút vẫn bấm được → LOC_KHONG_CO',refs:['k246','k165'],run(){PRESET['xem-0']()}},
+ 'chua-co-nhan':{label:'Chưa có nhãn',why:'Mục Nhãn hiện "Chưa có nhãn"',refs:['k242','k167'],run(){PRESET['chua-co-nhan']()}},
+ 'sap-xep':{label:'Mở từ nút "Theo hạn" (sắp xếp)',why:'Cuộn tới phần Sắp xếp: Theo hạn, Theo ưu tiên, Mới tạo trước',refs:['f137','ds9','k244','x_sortbtn'],run(){PRESET['sap-xep']()}}
+}};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

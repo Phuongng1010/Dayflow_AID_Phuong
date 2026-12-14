@@ -1,0 +1,25 @@
+/* Dayflow · Template Tab Screen (tầng tpl-). Khung màn có Tab Bar: SCR-01, SCR-07.
+   Chỉ dùng biến Semantic / Dimension / Typography trong tokens.css. Nhắc class tầng dưới (ds-, sf-) chỉ làm ngữ cảnh.
+   Slot notices, overlay bọc trong display: contents → con của slot là con trực tiếp của lớp phủ (flex cột, neo đáy). */
+
+/* Kích thước là kích thước ngoài → border-box cho khung và mọi phần tử bên trong (như khung Screen đợt 1) */
+[class^="tpl-"], [class*=" tpl-"], [class^="tpl-"] *, [class*=" tpl-"] * { box-sizing: border-box; }
+
+.tpl-tab-screen {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; flex: none;
+  width: 375px; height: 812px; border-radius: var(--radius-xl);
+  background: var(--color-background-canvas-default);
+  font-family: var(--font-family-sans); color: var(--color-content-neutral-strongest);
+}
+.tpl-tab-screen__status { display: flex; align-items: center; justify-content: space-between; flex: none; height: 44px; padding: 0 28px; }
+.tpl-tab-screen__status b { font: var(--font-weight-medium) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); }
+.tpl-tab-screen__status small { font: var(--font-weight-medium) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); }
+.tpl-tab-screen__header { flex: none; }
+.tpl-tab-screen__content { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 0 var(--spacing-4) 120px; }
+.tpl-tab-screen__bottom-nav { position: absolute; left: var(--spacing-4); right: var(--spacing-4); bottom: 34px; display: flex; align-items: center; justify-content: space-between; gap: 14px; pointer-events: none; }
+.tpl-tab-screen__bottom-nav > * { pointer-events: auto; }
+.tpl-tab-screen__overlay { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: flex-end; }
+.tpl-tab-screen__notices, .tpl-tab-screen__layer { display: contents; }
+/* :where → độ ưu tiên 0: component tự đặt position (Scrim absolute) vẫn thắng */
+:where(.tpl-tab-screen__notices, .tpl-tab-screen__layer) > * { pointer-events: auto; position: relative; }
+.tpl-tab-screen__notices > .ds-snackbar { margin: 0 auto 110px; }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCR-03 Chi tiết việc · Dayflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../index.html">← Mục lục prototype</a>
+    <h1>SCR-03 Chi tiết việc</h1>
+    <p class="meta-line">TN01 · F1.4 Sửa việc · tự lưu, không có nút Lưu</p>
+  </div>
+  <button class="switch" id="traceSwitch" aria-pressed="false"><span class="knob"></span><b>Truy nguồn</b></button>
+</header>
+<main class="wrap">
+  <div class="device">
+    <div class="phone" id="phone" aria-label="Prototype SCR-03 Chi tiết việc"></div>
+    <div class="hint" id="hint">Ngày giả lập: thứ Bảy 28/11/2026, 10:30. Chọn trạng thái ở panel bên cạnh.</div>
+  </div>
+  <section class="panel" aria-label="Trạng thái và truy nguồn">
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pbody" id="pbody"></div>
+  </section>
+</main>
+<script>
+/* SCR-03 Chi tiết việc. Trạng thái lấy từ planning/01-danh-sach-man.md; mở bằng ?state=<key>. */
+window.SCREEN={id:'scr-03',title:'Chi tiết việc',flow:true,states:{
+ 'da-tao':{label:'Việc đã tạo: đủ trường, "Tạo lúc · Sửa lúc"',refs:['s303','s313','s40','p151'],run(){openDetail('t2')}},
+ 'chua-tao':{label:'Mở từ "Mở rộng" khi chưa có tiêu đề: ô tròn disabled, ẩn thông tin',refs:['s136','s307','s313','s40'],run(){openDetail(null,{title:'',due:TODAY,time:null,prio:0,labels:[]})}},
+ 'dang-luu':{label:'Đang tự lưu',refs:['s40','s179'],run(){openDetail('t3');UI.detail.title='Sửa banner theo góp ý mới của Khách A';UI.detail.saving=true}},
+ 'menu':{label:'Menu ⋯ với Xoá việc',refs:['s314','f70','s224'],run(){openDetail('t2');UI.menu={kind:'detail'}}},
+ 'ghi-chu-toi-da':{label:'Ghi chú đủ 2.000 ký tự: bộ đếm đỏ',refs:['s34','s309'],run(){openDetail('t7');UI.detail.note=('Làm lại bài tập cuối chương, đọc slide tuần 6–8. ').repeat(60).slice(0,2000)}},
+ 'msg02':{label:'Xoá trống tiêu đề rồi quay lại: giữ tên cũ, MSG-02',refs:['s41','s187','s398','p153'],run(){openDetail('t2');UI.detail.title='';detailBack()}},
+ 'msg03-doi-han':{label:'Đổi hạn làm việc rời Hôm nay: MSG-03',refs:['s188','s399','p155'],why:'Câu "Đã thêm vào" không đúng ý "đã chuyển sang"; xem Đối chiếu.',run(){openDetail('t4');UI.detail.due=addDays(TODAY,2);commitDetail();detailBack()}},
+ 'msg07':{label:'Tự lưu thất bại: MSG-07',refs:['s195','s403'],run(){S.storageFull=true;openDetail('t2');UI.detail.title='Nộp bài tập lớn môn Kinh tế vi mô (bản sửa)';commitDetail()}}
+}};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

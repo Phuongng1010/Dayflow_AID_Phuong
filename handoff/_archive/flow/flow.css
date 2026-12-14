@@ -1,0 +1,48 @@
+/* Dayflow · Flow handoff — phần ghép màn (không phải component).
+   Mọi màn là instance của Screen (Snowflake). Chỉ dùng biến trong tokens.css. */
+
+.fl-stack { display: flex; flex-direction: column; gap: var(--spacing-1); width: 100%; }
+.fl-stack > .df-section-header { margin-top: var(--spacing-2); }
+.fl-gap { display: flex; flex-direction: column; gap: var(--spacing-2); width: 100%; }
+
+/* Overlay: dialog giữa màn, menu góc trên phải, toast */
+.df-screen__overlay > .fl-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: var(--spacing-6); }
+.df-screen__overlay > .fl-menu { position: absolute; top: 96px; right: var(--spacing-4); }
+.df-screen__overlay > .fl-scrim-clear { background: transparent; }
+
+/* SCR-03 Chi tiết việc */
+.fl-detail { display: flex; flex-direction: column; gap: var(--spacing-4); width: 100%; padding-top: var(--spacing-2); }
+.fl-detail__head { display: flex; align-items: flex-start; gap: var(--spacing-1); margin-left: calc(var(--spacing-2) * -1); }
+.fl-detail__title { margin: 0; padding-top: var(--spacing-2); font: var(--font-weight-medium) var(--font-size-heading-2)/var(--line-height-heading-2) var(--font-family-sans); }
+.fl-detail__title[data-empty="true"] { color: var(--color-content-disabled); }
+.fl-fields { display: flex; flex-direction: column; border-radius: var(--radius-md); background: var(--color-background-surface-default); }
+.fl-field { display: flex; align-items: center; gap: var(--spacing-3); min-height: 52px; padding: var(--spacing-2) var(--spacing-4); border-top: var(--border-width-subtle) solid var(--color-border-container-subtle); }
+.fl-field:first-child { border-top: 0; }
+.fl-field > .df-icon { color: var(--color-content-neutral-base); }
+.fl-field__label { flex: 1; font: var(--font-weight-regular) var(--font-size-body-base)/var(--line-height-body-base) var(--font-family-sans); }
+.fl-field__value { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--spacing-1); align-items: center; font: var(--font-weight-regular) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); color: var(--color-content-neutral-base); }
+.fl-detail[data-disabled="true"] .fl-fields { opacity: .4; }
+
+/* SCR-08 · khối sắp xếp trong sheet */
+.fl-sheet-stack { display: flex; flex-direction: column; gap: var(--spacing-3); }
+.fl-sheet-stack .df-multi-select-list { width: 100%; padding: 0; }
+.fl-sort { display: flex; flex-direction: column; gap: var(--spacing-1); }
+.fl-sort .df-menu { width: 100%; padding: 0; box-shadow: none; background: none; }
+
+/* SCR-09 Tìm kiếm */
+.fl-search { padding: var(--spacing-2) var(--spacing-4); }
+.fl-hint { margin: var(--spacing-8) 0 0; text-align: center; font: var(--font-weight-regular) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); color: var(--color-content-neutral-base); }
+.fl-chips { display: flex; gap: var(--spacing-2); width: 100%; padding: var(--spacing-1) 0 var(--spacing-2); }
+
+/* SCR-06 · trường đang sửa có lỗi MSG-09, bảng màu */
+.fl-edit { display: flex; flex-direction: column; gap: var(--spacing-2); padding: var(--spacing-2) 0; }
+.fl-edit .df-field__helper { padding-left: var(--spacing-4); }
+.fl-edit .df-color-palette { padding: var(--spacing-2) var(--spacing-4); border-radius: var(--radius-md); background: var(--color-background-surface-default); }
+
+/* Filter Bar có padding riêng 16px → trong màn thì tràn hết bề ngang */
+.fl-gap > .df-filter-bar { width: calc(100% + 2 * var(--spacing-4)); margin: 0 calc(var(--spacing-4) * -1); }
+
+/* SCR-03 · dòng "Đã hoàn thành lúc", Tạo lúc / Sửa lúc */
+.fl-detail__done { display: flex; align-items: center; gap: var(--spacing-1); margin: var(--spacing-1) 0 0; font: var(--font-weight-regular) var(--font-size-body-small)/var(--line-height-body-small) var(--font-family-sans); color: var(--color-content-positive-base); }
+.fl-detail__meta { margin: 0; font: var(--font-weight-regular) var(--font-size-caption)/var(--line-height-caption) var(--font-family-sans); color: var(--color-content-neutral-base); }
+.fl-detail > .df-field__helper { margin-top: calc(var(--spacing-2) * -1); padding-left: var(--spacing-10, 40px); }

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCR-05 Chọn nhãn · Dayflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../index.html">← Mục lục prototype</a>
+    <h1>SCR-05 Chọn nhãn</h1>
+    <p class="meta-line">TN01 · F1.3 Gán nhãn · ô "Tìm hoặc tạo nhãn"</p>
+  </div>
+  <button class="switch" id="traceSwitch" aria-pressed="false"><span class="knob"></span><b>Truy nguồn</b></button>
+</header>
+<main class="wrap">
+  <div class="device">
+    <div class="phone" id="phone" aria-label="Prototype SCR-05 Chọn nhãn"></div>
+    <div class="hint" id="hint">Ngày giả lập: thứ Bảy 28/11/2026, 10:30. Chọn trạng thái ở panel bên cạnh.</div>
+  </div>
+  <section class="panel" aria-label="Trạng thái và truy nguồn">
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pbody" id="pbody"></div>
+  </section>
+</main>
+<script>
+/* SCR-05 Chọn nhãn. Trạng thái lấy từ planning/01-danh-sach-man.md; mở bằng ?state=<key>. */
+window.SCREEN={id:'scr-05',title:'Chọn nhãn',flow:true,states:{
+ 'danh-sach':{label:'Danh sách nhãn, chưa chọn',refs:['s326','s331'],run(){openAdd();UI.add.title='Gửi bản nháp hợp đồng';openLabels('add')}},
+ 'dang-loc':{label:'Gõ vài chữ: lọc nhãn có sẵn',refs:['s330','f78','dn9'],run(){openAdd();UI.add.title='Gửi bản nháp hợp đồng';openLabels('add');UI.picker.q='Kh'}},
+ 'tao-nhan':{label:'Không khớp: dòng "Tạo nhãn …"',refs:['s330','s134','f79','dn9'],run(){openAdd();UI.add.title='Đi chợ cuối tuần';openLabels('add');UI.picker.q='Gia đình'}},
+ 'du-3-nhan':{label:'Đủ 3 nhãn: nhãn khác disabled, MSG-04',refs:['s144','s331','s400'],why:'Dòng "Tạo nhãn" vẫn hiện nhưng disabled (chưa chốt).',run(){openAdd();UI.add.title='Họp tổng kết dự án';openLabels('add');UI.picker.sel=['l1','l4','l5'];UI.picker.q='Gia đình'}},
+ 'du-20-nhan':{label:'App đã có 20 nhãn: ẩn dòng tạo, MSG-05',refs:['s145','s401','s37'],run(){for(let i=6;i<=20;i++)S.labels.push({id:'l'+i,name:'Dự án '+(i-5),color:(i-1)%12});openAdd();UI.add.title='Việc mới';openLabels('add');UI.picker.q='Khách C'}},
+ 'chua-co-nhan':{label:'Chưa có nhãn nào',refs:['s330'],run(){S.labels=[];S.tasks.forEach(t=>t.labels=[]);openAdd();UI.add.title='Việc đầu tiên';openLabels('add')}},
+ 'tu-chi-tiet':{label:'Mở từ Chi tiết việc',refs:['s312'],run(){openDetail('t3');openLabels('detail')}}
+}};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

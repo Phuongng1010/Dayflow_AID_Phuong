@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCR-06 Quản lý nhãn · Dayflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../index.html">← Mục lục prototype</a>
+    <h1>SCR-06 Quản lý nhãn</h1>
+    <p class="meta-line">TN01 · F1.5 · Cài đặt → Nhãn</p>
+  </div>
+  <button class="switch" id="traceSwitch" aria-pressed="false"><span class="knob"></span><b>Truy nguồn</b></button>
+</header>
+<main class="wrap">
+  <div class="device">
+    <div class="phone" id="phone" aria-label="Prototype SCR-06 Quản lý nhãn"></div>
+    <div class="hint" id="hint">Ngày giả lập: thứ Bảy 28/11/2026, 10:30. Chọn trạng thái ở panel bên cạnh.</div>
+  </div>
+  <section class="panel" aria-label="Trạng thái và truy nguồn">
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pbody" id="pbody"></div>
+  </section>
+</main>
+<script>
+/* SCR-06 Quản lý nhãn. Trạng thái lấy từ planning/01-danh-sach-man.md; mở bằng ?state=<key>. */
+window.SCREEN={id:'scr-06',title:'Quản lý nhãn',flow:true,states:{
+ 'co-nhan':{label:'Danh sách nhãn kèm số việc, sắp theo tên',refs:['s334','s338','s264','p177'],run(){UI.page='labelmgr'}},
+ 'trung-ten':{label:'Đổi tên trùng nhãn khác: MSG-09',refs:['s339','s274','s405','p179'],run(){UI.page='labelmgr';UI.lerr='l4'}},
+ 'bang-mau':{label:'Chạm chấm màu: bảng 12 màu',refs:['s342','s37','x_palette'],why:'Bảng 12 màu chưa có mã trong tài liệu.',run(){UI.page='labelmgr';UI.pal='l3'}},
+ 'xac-nhan-xoa':{label:'Xoá nhãn: MSG-06 kèm số việc',refs:['s340','s402','s43','p181'],run(){UI.page='labelmgr';const l=lab('l1'),n=S.tasks.filter(t=>t.labels.includes('l1')).length;UI.dialog={text:`Xoá nhãn "${l.name}"? Nhãn sẽ được gỡ khỏi ${n} việc, các việc vẫn được giữ.`,cancel:'Huỷ',ok:'Xoá nhãn',danger:true,t:'s402 s43 p181',tn:'MSG-06',onok(){S.tasks.forEach(t=>t.labels=t.labels.filter(x=>x!=='l1'));S.labels=S.labels.filter(x=>x.id!=='l1')}}}},
+ 'man-trong':{label:'Màn trống',refs:['s341','s242'],why:'Mâu thuẫn với tiền điều kiện UC-04 "có ít nhất 1 nhãn".',run(){S.labels=[];S.tasks.forEach(t=>t.labels=[]);UI.page='labelmgr'}}
+}};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

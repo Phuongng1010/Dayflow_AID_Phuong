@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCR-02 Thêm nhanh · Dayflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../index.html">← Mục lục prototype</a>
+    <h1>SCR-02 Thêm nhanh</h1>
+    <p class="meta-line">TN01 · F1.1 Tạo việc · bottom sheet nổi trên bàn phím</p>
+  </div>
+  <button class="switch" id="traceSwitch" aria-pressed="false"><span class="knob"></span><b>Truy nguồn</b></button>
+</header>
+<main class="wrap">
+  <div class="device">
+    <div class="phone" id="phone" aria-label="Prototype SCR-02 Thêm nhanh"></div>
+    <div class="hint" id="hint">Ngày giả lập: thứ Bảy 28/11/2026, 10:30. Chọn trạng thái ở panel bên cạnh.</div>
+  </div>
+  <section class="panel" aria-label="Trạng thái và truy nguồn">
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pbody" id="pbody"></div>
+  </section>
+</main>
+<script>
+/* SCR-02 Thêm nhanh. Trạng thái lấy từ planning/01-danh-sach-man.md; mở bằng ?state=<key>. */
+window.SCREEN={id:'scr-02',title:'Thêm nhanh',flow:true,states:{
+ 'trong':{label:'Mở từ Hôm nay: ô trống, chip hạn mặc định "Hôm nay"',refs:['s121','s39','s295','p123'],run(){openAdd()}},
+ 'mac-dinh-sap-toi':{label:'Mở từ Sắp tới: chip hạn mặc định "Ngày mai"',refs:['s39'],run(){S.tab='upcoming';openAdd()}},
+ 'mac-dinh-tat-ca':{label:'Mở từ Tất cả: không có hạn mặc định',refs:['s39'],run(){S.tab='all';openAdd()}},
+ 'dang-go':{label:'Đang gõ: nút Lưu bật',refs:['s123','s301','s33'],run(){openAdd();UI.add.title='Chuẩn bị slide họp thứ Hai'}},
+ 'co-chip':{label:'Có chip hạn, ưu tiên, nhãn',refs:['s296','s297','s298'],run(){openAdd();Object.assign(UI.add,{title:'Nộp báo cáo quý cho Khách A',time:'17:00',prio:3,labels:['l1','l4']})}},
+ 'menu-uu-tien':{label:'Menu Ưu tiên 4 mức (không phải màn riêng)',refs:['s297','s36'],why:'Flow dòng 54 ghi nhầm là mở SCR-04/05; xem Đối chiếu.',run(){openAdd();UI.add.title='Gọi lại cho Khách B';UI.menu={kind:'prio',ctx:'add',cur:0}}},
+ 'ban-nhap':{label:'Điền lại bản nháp còn hạn, nhãn "Bản nháp"',refs:['s300','s84','s38','p200'],run(){S.draft={title:'Mua vé xe về quê dịp Tết',due:TODAY,time:null,prio:1,labels:['l3'],note:'',saved:'28/11 09:10'};openAdd()}},
+ 'loi-msg01':{label:'Bấm Xong khi tiêu đề trống: MSG-01',refs:['s142','s397'],run(){openAdd();UI.add.err=true}},
+ 'bo-dem':{label:'≥ 180 ký tự: hiện bộ đếm',refs:['s295'],run(){openAdd();UI.add.title=('Viết tóm tắt cuộc họp sáng nay với nhóm thiết kế về luồng tạo việc, ghi lại các ý kiến về ô nhập nhanh, chip hạn, nhãn và cách hiển thị bản nháp khi người dùng mở lại ô nhập sau vài giờ.').slice(0,186)}},
+ 'toi-da':{label:'Chạm 200 ký tự: bộ đếm đỏ, không nhập thêm',refs:['s143','s33'],run(){openAdd();UI.add.title=('Viết tóm tắt cuộc họp sáng nay với nhóm thiết kế về luồng tạo việc, ghi lại các ý kiến về ô nhập nhanh, chip hạn, nhãn và cách hiển thị bản nháp khi người dùng mở lại ô nhập sau vài giờ nữa để làm tiếp.').padEnd(200,'.').slice(0,200)}},
+ 'sau-khi-luu':{label:'Vừa lưu việc thuộc Sắp tới: ô nhập trống lại, MSG-03',refs:['s125','s132','s399','p125'],run(){openAdd();Object.assign(UI.add,{title:'Gửi hồ sơ xin học bổng',due:addDays(TODAY,3)});saveAdd(false)}},
+ 'msg07':{label:'Lưu thất bại do bộ nhớ đầy: MSG-07',refs:['s146','s403'],run(){S.storageFull=true;openAdd();UI.add.title='Đặt bàn ăn tối thứ Sáu';saveAdd(false)}}
+}};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

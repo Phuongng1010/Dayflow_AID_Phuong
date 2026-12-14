@@ -1,0 +1,206 @@
+{
+  "name": "Dayflow",
+  "version": "1.1",
+  "platform": [
+    "iOS",
+    "Android"
+  ],
+  "appearance": "light",
+  "style": {
+    "name": "Soft Pastel Minimalism",
+    "density": "medium-low",
+    "geometry": "rounded-organic",
+    "elevation": "flat"
+  },
+  "colors": {
+    "canvas": "#F4F3F1",
+    "surface": "#FAFAF8",
+    "ink": "#1C1E1B",
+    "textSecondary": "#62645E",
+    "mutedDecorative": "#92948C",
+    "sage": "#DFE8CD",
+    "blue": "#D4E0F6",
+    "lavender": "#E6DDF2",
+    "cream": "#F1EAD8",
+    "mint": "#DFEBE3",
+    "sageAccent": "#91A386",
+    "blueAccent": "#96A9C9",
+    "white": "#FFFFFF",
+    "neutralControl": "#E4E4E0",
+    "trailingControl": "#EAEAE7",
+    "pressed": "#080908",
+    "hover": "#363934",
+    "disabled": "#DADAD6"
+  },
+  "gradients": {
+    "sage": [
+      "#E8EDD9",
+      "#DCE6C7"
+    ],
+    "blue": [
+      "#DCE7F8",
+      "#CDD9F0"
+    ]
+  },
+  "typography": {
+    "family": "Manrope",
+    "fallback": "system sans-serif",
+    "roles": {
+      "displayMetric": {
+        "size": 64,
+        "weight": 400,
+        "lineHeight": 1,
+        "letterSpacingEm": -0.04
+      },
+      "largeMetric": {
+        "size": 36,
+        "weight": 400,
+        "lineHeight": 1.1,
+        "letterSpacingEm": -0.03
+      },
+      "pageHeading": {
+        "size": 34,
+        "weight": 400,
+        "lineHeight": 1.1,
+        "letterSpacingEm": -0.04
+      },
+      "sectionHeading": {
+        "size": 22,
+        "weight": 500,
+        "lineHeight": 1.2,
+        "letterSpacingEm": -0.02
+      },
+      "cardTitle": {
+        "size": 16,
+        "weight": 500,
+        "lineHeight": 1.3,
+        "letterSpacingEm": -0.01
+      },
+      "body": {
+        "size": 15,
+        "weight": 400,
+        "lineHeight": 1.45,
+        "letterSpacingEm": 0
+      },
+      "button": {
+        "size": 14,
+        "weight": 500,
+        "lineHeight": 1.2,
+        "letterSpacingEm": 0
+      },
+      "supporting": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "letterSpacingEm": 0
+      },
+      "micro": {
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "letterSpacingEm": 0
+      }
+    }
+  },
+  "radius": {
+    "small": 8,
+    "inner": 16,
+    "nestedCard": 16,
+    "card": 16,
+    "hero": 16,
+    "row": 16,
+    "input": 24,
+    "navigation": 36,
+    "pill": 999,
+    "circle": "50%"
+  },
+  "spacing": {
+    "base": 4,
+    "scale": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40,
+      48
+    ],
+    "screenInset": 20,
+    "cardPadding": 16,
+    "cardGap": 8,
+    "nestedGap": 8,
+    "sectionGap": 24,
+    "iconTextGap": 12,
+    "heroPadding": 16,
+    "nestedCardPadding": 16,
+    "rowPadding": 16
+  },
+  "border": {
+    "defaultWidth": 0,
+    "subtleWidth": 1,
+    "subtleColor": "#0000000F",
+    "focusWidth": 2,
+    "focusOffset": 2
+  },
+  "shadow": {
+    "none": "none",
+    "subtle": "0 2px 8px rgba(0,0,0,0.03)",
+    "floating": "0 4px 16px rgba(0,0,0,0.06)"
+  },
+  "opacity": {
+    "nestedWhite": 0.4,
+    "contextualWhite": 0.7,
+    "chartAreaMax": 0.22
+  },
+  "components": {
+    "button": {
+      "primaryFill": "{colors.ink}",
+      "primaryText": "{colors.white}",
+      "secondaryFill": "{colors.surface}",
+      "textHeight": 48,
+      "primaryCircleSize": 56,
+      "utilityCircleSize": 48,
+      "iconSize": 24,
+      "radius": "{radius.pill}",
+      "pressedScale": 0.98
+    },
+    "navigation": {
+      "height": 72,
+      "activeSize": 52,
+      "activeFill": "{colors.ink}",
+      "inactiveForeground": "{colors.ink}"
+    },
+    "icon": {
+      "family": "Phosphor",
+      "size": 24,
+      "strokeWidth": 2
+    },
+    "chart": {
+      "strokeWidth": 2.5,
+      "gridDash": [
+        3,
+        4
+      ]
+    },
+    "segmented": {
+      "track": "#EAE5EF",
+      "activeFill": "{colors.white}",
+      "radius": "{radius.pill}"
+    }
+  },
+  "motion": {
+    "durationMs": 160,
+    "easing": "ease-out",
+    "respectReducedMotion": true
+  },
+  "accessibility": {
+    "minTouchTarget": 44,
+    "preferredAndroidTouchTarget": 48,
+    "normalTextContrast": 4.5,
+    "largeTextContrast": 3,
+    "meaningfulGraphicContrast": 3,
+    "mutedTokenForEssentialText": false
+  }
+}

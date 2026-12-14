@@ -1,0 +1,7 @@
+[
+  {"id":"l1","name":"Công việc","color":0},
+  {"id":"l2","name":"Học","color":1},
+  {"id":"l3","name":"Cá nhân","color":2},
+  {"id":"l4","name":"Khách A","color":3},
+  {"id":"l5","name":"Khách B","color":4}
+]

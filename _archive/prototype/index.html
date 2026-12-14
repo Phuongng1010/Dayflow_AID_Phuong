@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dayflow Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap">
+<style>
+/* Mục lục prototype Dayflow: hero tiến độ → luồng theo tính năng → bảng màn. Token lấy từ design/concept-ui/design-tokens.json (light-only). */
+:root{
+  --canvas:#F4F3F1; --surface:#FAFAF8; --ink:#1C1E1B; --text2:#62645E; --muted:#92948C;
+  --sage:#DFE8CD; --blue:#D4E0F6; --lavender:#E6DDF2; --cream:#F1EAD8; --mint:#DFEBE3;
+  --control:#E4E4E0; --trail:#EAEAE7; --line:rgba(0,0,0,.06);
+  --r-card:16px; --r-pill:999px;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;
+  padding:max(24px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 48px max(20px,env(safe-area-inset-left,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+header .eyebrow{font-size:13px;color:var(--text2)}
+header h1{margin:4px 0 0;font-size:34px;font-weight:400;letter-spacing:-.04em;line-height:1.1}
+header p{margin:8px 0 0;color:var(--text2);max-width:62ch}
+.bento{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
+@media (max-width:720px){.bento{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border-radius:var(--r-card);padding:16px;min-width:0}
+.hero{background:var(--sage);display:flex;flex-direction:column;gap:12px}
+.hero .lbl{font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px}
+.hero .lbl i{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.metric{font-size:64px;font-weight:400;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.metric small{font-size:20px;letter-spacing:0;color:var(--text2);margin-left:4px}
+.nest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nest div{background:rgba(255,255,255,.4);border-radius:var(--r-card);padding:12px}
+.nest b{display:block;font-size:24px;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.nest span{font-size:12px;color:var(--text2)}
+.docs{display:flex;flex-direction:column;gap:8px}
+.docs h2,.sec h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.docs a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;border-radius:var(--r-card);background:var(--trail);text-decoration:none;font-weight:500}
+.docs a span{font-size:12px;color:var(--text2);font-weight:400}
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec .sub{margin:0;color:var(--text2);font-size:14px}
+.tn{display:flex;flex-direction:column;gap:8px}
+.tn-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tn-h b{font-size:16px;font-weight:500}
+.tn-h span{font-size:13px;color:var(--text2)}
+.flow{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:var(--r-card);padding:12px 12px 12px 16px;min-height:64px}
+.flow .id{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--trail);font-variant-numeric:tabular-nums}
+.flow .txt{flex:1;min-width:0}
+.flow .txt b{display:block;font-weight:500}
+.flow .txt span{font-size:13px;color:var(--text2)}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:var(--r-pill);font-size:12px;font-weight:500;white-space:nowrap}
+.pill.ok{background:var(--mint)} .pill.wip{background:var(--control);color:var(--ink)}
+.pill.ok::before{content:"";width:6px;height:6px;border-radius:50%;background:#356B4A}
+.pill.wip::before{content:"";width:6px;height:6px;border-radius:50%;background:none;border:1.5px solid var(--text2)}
+.go{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;text-decoration:none}
+.go svg{width:20px;height:20px}
+.go.off{background:var(--trail);color:var(--text2);cursor:not-allowed}
+.tbl{overflow-x:auto;background:var(--surface);border-radius:var(--r-card)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th,td{text-align:left;padding:12px 16px;vertical-align:middle}
+th{font-size:12px;font-weight:500;color:var(--text2)}
+tr+tr td{border-top:1px solid var(--line)}
+td.code{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+td a{font-weight:500}
+.note{font-size:13px;color:var(--text2)}
+footer{font-size:13px;color:var(--text2)}
+footer code{font-size:12px;background:var(--trail);padding:1px 6px;border-radius:6px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Đề 1 · Quản lý công việc cá nhân</div>
+    <h1>Dayflow prototype</h1>
+    <p>Mục lục luồng và màn. Mỗi luồng ghi rõ đã có bản bấm được hay đang làm. Luồng chưa có thì nút mở bị khoá, không có link chết.</p>
+  </header>
+
+  <div class="bento">
+    <section class="card hero" aria-label="Tiến độ prototype">
+      <div class="lbl"><i></i>Màn đã có prototype</div>
+      <div class="metric">10<small>/ 10 màn</small></div>
+      <div class="nest">
+        <div><b>5/5</b><span>Luồng TN01</span></div>
+        <div><b>3/3</b><span>Luồng TN02</span></div>
+        <div><b>3/3</b><span>Luồng TN03</span></div>
+      </div>
+    </section>
+    <section class="card docs" aria-label="Tài liệu liên quan">
+      <h2>Đọc kèm</h2>
+      <a href="../design/flow.md">Flow đã chốt <span>design/flow.md</span></a>
+      <a href="../planning/01-danh-sach-man.md">Màn và trạng thái cần vẽ <span>planning/01-danh-sach-man.md</span></a>
+      <a href="../doc/ba/srs/01-tn01-quan-ly-task.md">SRS TN01 <span>doc/ba/srs/01-…</span></a>
+      <a href="dayflow-prototype.html" style="background:var(--ink);color:#fff">Prototype gộp TN01–TN03 <span style="color:rgba(255,255,255,.75)">dayflow-prototype.html · có menu luồng</span></a>
+      <a href="https://claude.ai/artifact/G9oJwWXUiCwhrfabQ8LdFN" target="_blank" rel="noopener">Bản artifact gộp <span>claude.ai, chỉ người được chia sẻ</span></a>
+    </section>
+  </div>
+
+  <section class="sec" aria-labelledby="h-flow">
+    <h2 id="h-flow">Luồng</h2>
+    <p class="sub">Bấm nút mở để vào đúng luồng trong prototype. Trong prototype, bật <b>Truy nguồn</b> để xem mỗi thành phần đến từ dòng tài liệu nào.</p>
+
+    <div class="tn">
+      <div class="tn-h"><b>TN01 · Quản lý task</b><span>tn01-quan-ly-task.html</span></div>
+      <div class="flow"><span class="id">F1.1</span><span class="txt"><b>Tạo việc · ô nhập nổi trên bàn phím</b><span>SCR-02 · SCR-04 · SCR-05 · nhánh Mở rộng sang SCR-03</span></span><span class="pill ok">Bản 1</span><a class="go" href="tn01-quan-ly-task.html#f1-1" aria-label="Mở F1.1 Tạo việc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+      <div class="flow"><span class="id">F1.2</span><span class="txt"><b>Xoá việc · vuốt trái, Hoàn tác 5 giây</b><span>SCR-01 · SCR-03 menu ⋯</span></span><span class="pill ok">Bản 1</span><a class="go" href="tn01-quan-ly-task.html#f1-2" aria-label="Mở F1.2 Xoá việc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+      <div class="flow"><span class="id">F1.3</span><span class="txt"><b>Gán nhãn · ô "Tìm hoặc tạo nhãn"</b><span>SCR-05</span></span><span class="pill ok">Bản 1</span><a class="go" href="tn01-quan-ly-task.html#f1-3" aria-label="Mở F1.3 Gán nhãn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+      <div class="flow"><span class="id">F1.4</span><span class="txt"><b>Sửa việc · tự lưu</b><span>SCR-03</span></span><span class="pill ok">Bản 1</span><a class="go" href="tn01-quan-ly-task.html#f1-4" aria-label="Mở F1.4 Sửa việc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+      <div class="flow"><span class="id">F1.5</span><span class="txt"><b>Quản lý nhãn · Bản nháp</b><span>Cài đặt · SCR-06 · SCR-10</span></span><span class="pill ok">Bản 1</span><a class="go" href="tn01-quan-ly-task.html#f1-5" aria-label="Mở F1.5 Quản lý nhãn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    </div>
+
+    <div class="tn">
+      <div class="tn-h"><b>TN02 · Hoàn thành &amp; mở lại</b><span>tn02-hoan-thanh-mo-lai.html</span></div>
+      <div class="flow"><span class="id">F2.1</span><span class="txt"><b>Hoàn thành · tích 1 lần, snackbar Hoàn tác</b><span>SCR-01</span></span><span class="pill ok">Bản 1</span><a class="go" href="tn02-hoan-thanh-mo-lai.html#f2-1" aria-label="Mở F2.1 Hoàn thành"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+      <div class="flow"><span class="id">F2.2</span><span class="txt"><b>Xem lại &amp; mở lại · tab Đã xong</b><span>SCR-07</span></span><span class="pill ok">Bản 1</span><a class="go" href="tn02-hoan-thanh-mo-lai.html#f2-2" aria-label="Mở F2.2 Xem lại và mở lại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+      <div class="flow"><span class="id">F2.3</span><span class="txt"><b>Xoá tất cả việc đã xong</b><span>SCR-07</span></span><span class="pill ok">Bản 1</span><a class="go" href="tn02-hoan-thanh-mo-lai.html#f2-3" aria-label="Mở F2.3 Xoá tất cả việc đã xong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    </div>
+
+    <div class="tn">
+      <div class="tn-h"><b>TN03 · Xem, lọc &amp; tìm kiếm</b><span>tn03-xem-loc-tim-kiem.html</span></div>
+      <div class="flow"><span class="id">F3.1</span><span class="txt"><b>Lọc · hàng chip luôn hiện</b><span>SCR-01 · SCR-08</span></span><span class="pill ok">Bản 1</span><a class="go" href="tn03-xem-loc-tim-kiem.html#f3-1" aria-label="Mở F3.1 Lọc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+      <div class="flow"><span class="id">F3.2</span><span class="txt"><b>Sắp xếp · nút ghi tên</b><span>SCR-08</span></span><span class="pill ok">Bản 1</span><a class="go" href="tn03-xem-loc-tim-kiem.html#f3-2" aria-label="Mở F3.2 Sắp xếp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+      <div class="flow"><span class="id">F3.3</span><span class="txt"><b>Tìm kiếm · màn riêng</b><span>SCR-09</span></span><span class="pill ok">Bản 1</span><a class="go" href="tn03-xem-loc-tim-kiem.html#f3-3" aria-label="Mở F3.3 Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-scr">
+    <h2 id="h-scr">Màn</h2>
+    <p class="sub">"Màn riêng" mở file trong <code>screens/</code>, có đủ trạng thái để chọn bằng <code>?state=</code>. "Trong luồng" mở đúng màn trong bản TN01, TN02 hoặc TN03 liền mạch; bản TN02/TN03 còn mở thẳng từng trạng thái bằng <code>#tên-trạng-thái</code> (vd <code>#loc-khong-co</code>). Theo thứ tự vẽ trong planning. Trạng thái từng màn cần vẽ xem ở <a href="../planning/01-danh-sach-man.md">01-danh-sach-man.md</a>.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Mã</th><th>Màn</th><th>TN</th><th>Luồng</th><th>Prototype</th><th>Mở</th></tr></thead>
+        <tbody>
+          <tr><td class="code">SCR-02</td><td>Thêm nhanh</td><td>TN01</td><td>F1.1</td><td><span class="pill ok">Bản 1</span></td><td><a href="screens/scr-02-them-nhanh.html">Màn riêng</a> · <a href="tn01-quan-ly-task.html#scr-02">Trong luồng</a></td></tr>
+          <tr><td class="code">SCR-04</td><td>Chọn hạn</td><td>TN01</td><td>F1.1</td><td><span class="pill ok">Bản 1</span></td><td><a href="screens/scr-04-chon-han.html">Màn riêng</a> · <a href="tn01-quan-ly-task.html#scr-04">Trong luồng</a></td></tr>
+          <tr><td class="code">SCR-05</td><td>Chọn nhãn</td><td>TN01</td><td>F1.3</td><td><span class="pill ok">Bản 1</span></td><td><a href="screens/scr-05-chon-nhan.html">Màn riêng</a> · <a href="tn01-quan-ly-task.html#scr-05">Trong luồng</a></td></tr>
+          <tr><td class="code">SCR-03</td><td>Chi tiết việc</td><td>TN01</td><td>F1.4</td><td><span class="pill ok">Bản 1</span></td><td><a href="screens/scr-03-chi-tiet-viec.html">Màn riêng</a> · <a href="tn01-quan-ly-task.html#scr-03">Trong luồng</a></td></tr>
+          <tr><td class="code">SCR-06</td><td>Quản lý nhãn</td><td>TN01</td><td>F1.5</td><td><span class="pill ok">Bản 1</span></td><td><a href="screens/scr-06-quan-ly-nhan.html">Màn riêng</a> · <a href="tn01-quan-ly-task.html#scr-06">Trong luồng</a></td></tr>
+          <tr><td class="code">SCR-10</td><td>Bản nháp lưu trữ</td><td>TN01</td><td>F1.5</td><td><span class="pill ok">Bản 1</span></td><td><a href="screens/scr-10-ban-nhap-luu-tru.html">Màn riêng</a> · <a href="tn01-quan-ly-task.html#scr-10">Trong luồng</a></td></tr>
+          <tr><td class="code">SCR-07</td><td>Đã xong</td><td>TN02</td><td>F2.2, F2.3</td><td><span class="pill ok">Bản 1</span></td><td><a href="screens/scr-07-da-xong.html">Màn riêng</a> · <a href="tn02-hoan-thanh-mo-lai.html#da-xong">Trong luồng</a></td></tr>
+          <tr><td class="code">SCR-01</td><td>Danh sách việc</td><td>TN03</td><td>F1.2, F2.1, F3.1, F3.2</td><td><span class="pill ok">Bản 1</span></td><td><a href="screens/scr-01-danh-sach-viec.html">Màn riêng</a> · <a href="tn03-xem-loc-tim-kiem.html#scr-01">Trong luồng</a></td></tr>
+          <tr><td class="code">SCR-08</td><td>Bộ lọc &amp; sắp xếp</td><td>TN03</td><td>F3.1, F3.2</td><td><span class="pill ok">Bản 1</span></td><td><a href="screens/scr-08-bo-loc-sap-xep.html">Màn riêng</a> · <a href="tn03-xem-loc-tim-kiem.html#loc-chua-chon">Trong luồng</a></td></tr>
+          <tr><td class="code">SCR-09</td><td>Tìm kiếm</td><td>TN03</td><td>F3.3</td><td><span class="pill ok">Bản 1</span></td><td><a href="screens/scr-09-tim-kiem.html">Màn riêng</a> · <a href="tn03-xem-loc-tim-kiem.html#chua-nhap">Trong luồng</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Màn Cài đặt chưa có mã SCR (xem tab Đối chiếu trong prototype TN01); hiện dựng tạm trong luồng F1.5.</p>
+  </section>
+
+  <footer>Các file trong <code>screens/</code> đọc <code>data/*.json</code> nên cần server tĩnh. Chạy <code>python3 -m http.server</code> ở thư mục gốc <code>Dayflow/</code> rồi mở <code>http://localhost:8000/prototype/</code>, để link sang <code>design/</code>, <code>planning/</code>, <code>doc/</code> cũng mở được.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCR-07 Đã xong · Dayflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="../index.html">← Mục lục prototype</a>
+    <h1>SCR-07 Đã xong</h1>
+    <p class="meta-line">TN02 · F2.2, F2.3 · Tab Đã xong: xem lại, mở lại, xoá tất cả việc đã xong</p>
+  </div>
+  <button class="switch" id="traceSwitch" aria-pressed="false"><span class="knob"></span><b>Truy nguồn</b></button>
+</header>
+<main class="wrap">
+  <div class="device">
+    <div class="phone" id="phone" aria-label="Prototype SCR-07 Đã xong"></div>
+    <div class="hint" id="hint">Ngày giả lập: thứ Bảy 28/11/2026, 10:30. Chọn trạng thái ở panel bên cạnh.</div>
+  </div>
+  <section class="panel" aria-label="Trạng thái và truy nguồn">
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pbody" id="pbody"></div>
+  </section>
+</main>
+<script>
+/* SCR-07 Đã xong. Trạng thái lấy từ planning/01-danh-sach-man.md; mở bằng ?state=<key>. PRESET[...] là trạng thái mẫu dùng chung với artifact. */
+window.SCREEN={id:'scr-07',title:'Đã xong',tn:2,flow:true,states:{
+ 'nhom-theo-ngay':{label:'Nhóm theo ngày + số đếm',why:'Hôm nay / Hôm qua / {thứ, dd/mm}, mới nhất ở trên; "Xong lúc {giờ}"',refs:['h35','h218','f110','dd9','q134'],run(){PRESET['da-xong']()}},
+ 'xong-tre':{label:'Dòng "Xong trễ"',why:'Việc có hạn mà completed_at > hạn: "Gửi báo giá cho Khách B", "Nộp đơn đăng ký học phần"',refs:['h33','h219','dd11'],run(){S.tab='done'},after(){const r=phone.querySelector('.row-wrap[data-rid="d4"]'); r&&r.scrollIntoView({block:'center'}); r&&r.querySelector('.lpill')&&(r.querySelector('.lpill').style.outline='2px solid var(--p-ink)')}},
+ 'bo-tich':{label:'Bỏ tích → MSG-11',why:'Mở lại "Gửi báo giá cho Khách B" (hạn 26/11 đã qua) → về Hôm nay, nhóm Quá hạn',refs:['h144','h145','h153','h254','dd10','q144'],run(){S.tab='done'},after(){reopen('d2')}},
+ 'popup-msg12':{label:'Menu ⋯ → popup MSG-12',why:'Hỏi xác nhận kèm số việc',refs:['h178','h179','h255','dc10','f119'],run(){S.tab='done'},after(){clearDone()}},
+ 'snackbar-msg13':{label:'Đã xoá → snackbar MSG-13 · Hoàn tác',why:'Ẩn toàn bộ, Hoàn tác 5 giây rồi mới xoá vĩnh viễn',refs:['h181','h256','h36','dc11','f120'],run(){S.tab='done'},after(){clearDone(); const g=UI.dialog; UI.dialog=null; g&&g.onok&&g.onok(); render(); renderPanel()}},
+ 'trong':{label:'Màn trống MSG-14',why:'Chưa có việc nào xong; mục "Xoá tất cả" trong menu ⋯ bị disabled',refs:['h151','h220','h257','h188','q138'],run(){PRESET['da-xong-trong']()}}
+}};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
