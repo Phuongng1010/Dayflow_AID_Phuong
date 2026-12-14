@@ -62,6 +62,7 @@ Component mới cần truy nguồn khi chọn trên máy thì thêm dòng vào `
 
 Hai artifact, publish cùng một bộ file, mỗi lần publish thì publish cả hai:
 
+- **GitHub Pages (công khai, người ngoài Clearer xem được)**: https://phuongng1010.github.io/Dayflow_AID_Phuong/ . Tự cập nhật sau mỗi `git push` lên nhánh `main` của repo `Phuongng1010/Dayflow_AID_Phuong`. `index.html` ở gốc là bản sao của `artifact-entry.html` (chuyển sang `platform/index.html`, giữ `#…`); `.nojekyll` để GitHub phục vụ nguyên file.
 - **Dayflow · Handoff**, https://claude.ai/artifact/9r9WEkFM7L95EkeQHKX9Nu (slug `47a5cb7a-9484-4d63-a9b5-6ba2d7fb5526`).
 - Link prototype cũ **Dayflow Prototype**, https://claude.ai/artifact/G9oJwWXUiCwhrfabQ8LdFN (slug `7ab391b6-10ba-4475-9475-50a4b0ac6919`), để người giữ link cũ thấy bản mới.
 

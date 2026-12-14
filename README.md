@@ -4,7 +4,7 @@
 
 App giúp một người ghi lại và hoàn thành việc cần làm hằng ngày. Dữ liệu lưu trên máy, không cần tài khoản, dùng offline.
 
-**Xem handoff:** [Dayflow · Handoff](https://claude.ai/artifact/9r9WEkFM7L95EkeQHKX9Nu) (app chạy thật, luồng, Inspect). Chạy tại máy: mở `platform/index.html`.
+**Xem handoff:** https://phuongng1010.github.io/Dayflow_AID_Phuong/ (công khai, GitHub Pages; app chạy thật, luồng, Inspect). Trong Clearer còn có [artifact Dayflow · Handoff](https://claude.ai/artifact/9r9WEkFM7L95EkeQHKX9Nu). Chạy tại máy: mở `index.html`.
 
 ## Tính năng
 
