@@ -17,7 +17,7 @@ paths:
 - Mỗi trạng thái trong `planning/01-danh-sach-man.md` là một preset `SCR-xx / TEN_TRANG_THAI`, mở được bằng `#app-…`.
 - Nút nào cũng phải bấm được. Vùng chạm ≥ 44 px; ưu tiên không chỉ phân biệt bằng màu; xoá có lối thay thế cho vuốt.
 - CSS của platform (khung trang, `platform/`) tiền tố `.hd-`, CSS app (`handoff/app/`) tiền tố `.app-`; không viết selector theo thẻ chung.
-- `handoff/` chỉ chứa nội dung thật (app, luồng, nguồn, đối chiếu); trang, tab, Inspect, artifact đặt ở `platform/`.
+- `handoff/` chỉ chứa nội dung thật (app, luồng, nguồn, đối chiếu); trang, tab, Inspect đặt ở `platform/`. Đăng: commit rồi `git push` lên `main`, GitHub Pages tự cập nhật; không dùng artifact.
 - Đầu mỗi component ghi `// Component:`, `// Lấy instance từ:`; Snowflake thêm `// Sinh từ:` (luồng, bước, màn, SRS/BR) và `// Luật nghiệp vụ giữ bên trong:`; Template thêm `// Chứa gì:`, `// Slot:`, `// Dùng ở màn:`, `// Vì sao có:`. Luồng là metadata, thư mục theo tầng.
 - Chạy `bash scripts/chay-kiem-tra.sh` trước khi báo xong; phải ra "KẾT QUẢ: tất cả đạt".
 - `_archive/` là bản cũ, không đọc, không sửa.

@@ -1,6 +1,6 @@
-# platform/ · Trang trưng bày handoff (hình thức) và artifact
+# platform/ · Trang trưng bày handoff (hình thức)
 
-Trang "Dayflow · Handoff" chỉ là hình thức trưng bày. Nội dung thật nằm chỗ khác: app và luồng ở `../handoff/`, token và component ở `../design-system/`. Ở đây chỉ có khung trang, 6 tab, Inspect, link `#…`, lối vào artifact. Mở `index.html`.
+Trang "Dayflow · Handoff" chỉ là hình thức trưng bày. Nội dung thật nằm chỗ khác: app và luồng ở `../handoff/`, token và component ở `../design-system/`. Ở đây chỉ có khung trang, 6 tab, Inspect, link `#…`, đăng GitHub Pages. Mở `index.html`.
 
 ## Cấu trúc
 
@@ -10,7 +10,6 @@ Trang "Dayflow · Handoff" chỉ là hình thức trưng bày. Nội dung thật
 | `platform.css` | CSS khung trang: thanh tab, studio 3 cột, canvas, Inspect, máy tĩnh của Screens. Mọi selector có tiền tố `.hd-` |
 | `platform.js` | Logic trang: `BUILD` (dựng tab Token, Component, Snowflake, Screens, Flow, App), `COMPONENTS` (class `.ds-*` / `.sf-*` / `.tpl-*` → tên component, tầng Base / Snowflake / Template), `traceTree()` (lần ngược state từ DOM), `makeInspect()` (Inspect 5 ngăn, dùng chung tab Flow và tab App). Xuất `DF.Inspect` cho test, `fitDevice()` (thu phóng máy), tab Flow: `renderTree()`, `openStep()`, `openFree()`, `stepBy()`; tab App: `setPreset()`; `route()` (link `#…`) |
 | `chon-phan-tu.js` | Bảng `ELEMENTS` (selector phần tử trên máy → khoá nguồn) và `elementKeys(el, app, root)`, cho nút "Chọn phần tử trên máy" ở ngăn Truy nguồn. Gắn vào `DF.SOURCES.elements`, `DF.SOURCES.elementKeys`. Tách từ `../handoff/flows/nguon.js` |
-| `artifact-entry.html` | Chỉ dùng khi publish: thành `index.html` của artifact, chuyển sang `platform/index.html` (giữ `#…`) |
 
 Thứ tự nạp:
 
@@ -58,23 +57,13 @@ Component mới cần truy nguồn khi chọn trên máy thì thêm dòng vào `
 - Không đặt dữ liệu luồng, nguồn, quy tắc app ở đây: những thứ đó ở `../handoff/`.
 - Xem trên máy: chạy `python3 -m http.server` ở gốc `Dayflow/`, mở `http://localhost:8000/platform/`. Mở thẳng file cũng được (không dùng `fetch`).
 
-## Publish artifact
+## Đăng lên GitHub Pages
 
-Hai artifact, publish cùng một bộ file, mỗi lần publish thì publish cả hai:
+Trang đăng công khai, ai cũng xem được, không cần đăng nhập: **https://phuongng1010.github.io/Dayflow_AID_Phuong/**
 
-- **GitHub Pages (công khai, người ngoài Clearer xem được)**: https://phuongng1010.github.io/Dayflow_AID_Phuong/ . Tự cập nhật sau mỗi `git push` lên nhánh `main` của repo `Phuongng1010/Dayflow_AID_Phuong`. `index.html` ở gốc là bản sao của `artifact-entry.html` (chuyển sang `platform/index.html`, giữ `#…`); `.nojekyll` để GitHub phục vụ nguyên file.
-- **Dayflow · Handoff**, https://claude.ai/artifact/9r9WEkFM7L95EkeQHKX9Nu (slug `47a5cb7a-9484-4d63-a9b5-6ba2d7fb5526`).
-- Link prototype cũ **Dayflow Prototype**, https://claude.ai/artifact/G9oJwWXUiCwhrfabQ8LdFN (slug `7ab391b6-10ba-4475-9475-50a4b0ac6919`), để người giữ link cũ thấy bản mới.
-
-Đường dẫn trên artifact = đường dẫn tính từ gốc `Dayflow/`, để `../design-system/`, `../handoff/` trong `platform/index.html` vẫn đúng:
-
-| Đường dẫn trên artifact | File trên máy |
-| --- | --- |
-| `index.html` | `platform/artifact-entry.html` |
-| `platform/*` (trừ `CLAUDE.md`, `artifact-entry.html`) | cùng tên trong `platform/` |
-| `handoff/app/*` (trừ `.md`) | cùng tên trong `handoff/app/` |
-| `handoff/flows/*.js` | cùng tên trong `handoff/flows/` (không gửi `.md`, `_archive/`) |
-| `handoff/screens/*.js` | cùng tên trong `handoff/screens/` |
-| `design-system/**` (trừ `CLAUDE.md`, `_generated/`) | cùng tên trong `design-system/`: `tokens/tokens.css`, `base/icons.js`, `base/base.js`, `base/base.css`, `snowflake/components/snowflake.js`, `snowflake/components/snowflake.css`, `snowflake/templates/*.js`, `snowflake/templates/*.css` |
-
-Dùng `publish_files` với slug ở trên, mode `replace`, gửi đủ các file trong bảng. Mode `replace` gỡ khỏi artifact mọi file cũ không còn trong bảng (trang cũ đặt dưới `handoff/`, thư mục design system cũ trước khi sắp theo tầng: `ds/`, `icons/`, Snowflake chia theo luồng). Chạy `bash scripts/chay-kiem-tra.sh` trước khi publish. Artifact Dayflow · Handoff đang chia sẻ cho người khác (read `users`): khi publish phải truyền `shared_live: "users"`, và người được chia sẻ sẽ thấy bản mới ngay.
+- Repo: `Phuongng1010/Dayflow_AID_Phuong` (public), nhánh `main`, thư mục gốc. Máy đã đăng nhập bằng GitHub CLI (`gh`).
+- Đăng bản mới: chạy `bash scripts/chay-kiem-tra.sh` (phải "tất cả đạt"), rồi `git add -A && git commit -m "…" && git push`. Pages tự cập nhật sau khoảng 1 phút.
+- `index.html` ở gốc repo chuyển sang `platform/index.html`, giữ `#…` (link `…/Dayflow_AID_Phuong/#app-scr-01-dang-loc` mở thẳng trạng thái). `.nojekyll` để GitHub phục vụ nguyên file.
+- Đường dẫn trên Pages = đường dẫn trong thư mục `Dayflow/`, nên `../design-system/`, `../handoff/` trong `platform/index.html` đúng như trên máy.
+- Repo public: mọi thứ trong thư mục (PRD, SRS, decisions, `_archive/`) đều công khai. Thứ không muốn công khai thì thêm vào `.gitignore` trước khi push.
+- Artifact "Dayflow · Handoff" và "Dayflow Prototype" đã xoá ngày 14/12/2026; không publish artifact nữa.

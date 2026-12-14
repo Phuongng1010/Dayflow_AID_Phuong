@@ -11,7 +11,7 @@ App ghi và hoàn thành việc hằng ngày cho **một người, một thiết
 | `design/` | `flow.md` (flow đã chốt từ research), `concept-ui/` (visual direction, tokens) | Có |
 | `design-system/` | Design system bằng code (nguồn duy nhất, không dùng Figma), sắp theo tầng: `tokens/`, Base `ds-` (`base/`), Snowflake `sf-` (`snowflake/components/`), Template `tpl-` (`snowflake/templates/`, đợt 2). Luật một chiều: chỉ dùng tầng dưới hoặc cùng tầng | Có |
 | `handoff/` | Nội dung thật của handoff: app chạy thật ở `app/`, luồng + nguồn + đối chiếu ở `flows/`. Dùng component `design-system/`. Thay cho prototype cũ. Dựng màn bằng skill `build-handoff` | Có |
-| `platform/` | Hình thức trưng bày handoff: trang 6 tab, Inspect, link `#…`, lối vào artifact "Dayflow · Handoff". Nạp `design-system/` và `handoff/`. Mở `platform/index.html` | Có |
+| `platform/` | Hình thức trưng bày handoff: trang 6 tab, Inspect, link `#…`, đăng công khai ở GitHub Pages (https://phuongng1010.github.io/Dayflow_AID_Phuong/). Nạp `design-system/` và `handoff/`. Mở `platform/index.html` | Có |
 | `planning/` | Danh sách màn cần vẽ, tiến độ | Có |
 | `decisions/` | Sổ quyết định, mỗi quyết định 1 file `YYYYMMDD-ten.md` | – |
 | `sources/` | File thô (scope, survey, file đối tác). Chỉ đọc | – |

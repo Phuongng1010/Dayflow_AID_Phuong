@@ -9,7 +9,7 @@
 | Chọn màu, chữ, bo góc, khoảng cách, nút | `../design-system/tokens/tokens.css` (giá trị) + `concept-ui/VISUAL_DIRECTION.md` (định hướng hình ảnh) | `concept-ui/design-tokens.json` (bản gốc, không còn là nguồn) |
 | Sửa token, component DS / Snowflake bằng code | `../design-system/CLAUDE.md` (vùng riêng ở gốc) | – |
 | Sửa màn, luồng handoff | `../handoff/CLAUDE.md` (vùng riêng ở gốc) | – |
-| Sửa trang Handoff (tab, Inspect, artifact) | `../platform/CLAUDE.md` (vùng riêng ở gốc) | – |
+| Sửa trang Handoff (tab, Inspect, đăng GitHub Pages) | `../platform/CLAUDE.md` (vùng riêng ở gốc) | – |
 | Đổi flow đã chốt | Viết quyết định mới ở `../decisions/` trước, rồi sửa `flow.md` | – |
 
 - Concept UI chỉ quy định giao diện, không quy định tính năng. Điều hướng (Today, Plan, Progress, Profile) và chart trong đó chỉ là minh hoạ; tab bar thật theo SRS: Hôm nay · Sắp tới · Tất cả · Đã xong. Không thêm thẻ số liệu hay biểu đồ ngoài PRD.

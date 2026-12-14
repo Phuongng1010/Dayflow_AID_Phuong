@@ -29,3 +29,4 @@ Mỗi quyết định một file ngắn `YYYYMMDD-ten-khong-dau.md`, gồm 3 m�
 | 13/12/2026 | [Bỏ prototype, gộp vào handoff](20261213-bo-prototype-gop-vao-handoff.md) | Chung | Đang áp dụng |
 | 13/12/2026 | [Tách platform ra gốc, chia Snowflake theo luồng](20261213-tach-platform-chia-snowflake.md) | Chung | Đang áp dụng (phần chia Snowflake theo luồng đã bị thay) |
 | 13/12/2026 | [Design system theo tầng: Token → Base → Snowflake → Template → Screen → Flow](20261213-cau-truc-tang-design-system.md) | Chung | Đang áp dụng |
+| 14/12/2026 | [Đăng handoff lên GitHub Pages, bỏ artifact](20261214-dang-github-pages-bo-artifact.md) | Chung | Đang áp dụng |

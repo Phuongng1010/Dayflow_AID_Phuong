@@ -1,6 +1,6 @@
 # handoff/ · Nội dung handoff: app chạy thật và luồng
 
-Chỉ chứa **nội dung thật** của handoff: app chạy thật (`app/`), màn (`screens/`, mỗi màn một file) và luồng + nguồn + đối chiếu (`flows/`). Trang trưng bày (6 tab, Inspect, link `#…`, artifact) là hình thức, nằm ở `../platform/` (xem `../platform/CLAUDE.md`). Token, component ở `../design-system/`.
+Chỉ chứa **nội dung thật** của handoff: app chạy thật (`app/`), màn (`screens/`, mỗi màn một file) và luồng + nguồn + đối chiếu (`flows/`). Trang trưng bày (6 tab, Inspect, link `#…`, GitHub Pages) là hình thức, nằm ở `../platform/` (xem `../platform/CLAUDE.md`). Token, component ở `../design-system/`.
 
 ## Cấu trúc
 
@@ -44,12 +44,12 @@ Thứ tự nạp (sau design system): `flows/luong.js` → `flows/nguon.js` → 
 3. Thiếu component → thêm vào `../design-system/` đúng tầng (Base `base/` nếu bỏ app việc cần làm đi vẫn còn nghĩa; Snowflake `snowflake/components/` nếu biết dữ liệu, luật Dayflow; ghi `// Sinh từ:` luồng), ghi vào `app/thieu-component.md` cho tới khi xong. Component mới cần người dùng duyệt trên trang.
 4. Thêm quy tắc, thao tác vào `app/state.js`. Vẽ: file `screens/scr-xx-ten.js` chọn template (`DF.TplTabScreen` / `DF.TplFullScreen` / `DF.TplBottomSheet`) → lấp slot → không tạo component trong màn; thêm nhánh chọn màn ở `app/view.js`, nạp file ở `../platform/index.html`. Trạng thái vào `app/presets.js` với tên `SCR-xx / TEN_TRANG_THAI` (khớp tên trong planning).
 5. Thêm bước vào `flows/luong.js` (ghi loại nhánh nếu khác `chinh`), khoá nguồn vào `flows/nguon.js`.
-6. Kiểm trên trang (`../platform/index.html`, tab App, Flow, Inspect), rồi publish lại artifact theo `../platform/CLAUDE.md`.
+6. Kiểm trên trang (`../platform/index.html`, tab App, Flow, Inspect), rồi commit và `git push` (GitHub Pages tự cập nhật, xem `../platform/CLAUDE.md`).
 7. Cập nhật cột Handoff trong planning: `Xong` khi người dùng đã duyệt.
 
 ## Quy tắc
 
 - Token, component sửa ở `../design-system/`, không sửa ở đây.
-- Khung trang, Inspect, artifact sửa ở `../platform/`, không đặt ở đây.
+- Khung trang, Inspect sửa ở `../platform/`, không đặt ở đây.
 - CSS app tiền tố `.app-`; không viết selector chung theo thẻ (`button`, `*`).
 - Màn là tầng Screen: chọn đúng một template, lấp slot; chỉ gọi `DF.*`, chỉ dùng class `ds-` / `sf-` / `tpl-` có sẵn trong design system, không tạo class tầng mới, không viết markup class tầng, không cắt chuỗi HTML của component (thiếu prop → sửa design-system). `check-tang.mjs` kiểm. Chạy `bash ../scripts/chay-kiem-tra.sh` trước khi báo xong.

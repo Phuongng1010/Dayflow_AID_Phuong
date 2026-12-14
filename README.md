@@ -4,7 +4,7 @@
 
 App giúp một người ghi lại và hoàn thành việc cần làm hằng ngày. Dữ liệu lưu trên máy, không cần tài khoản, dùng offline.
 
-**Xem handoff:** https://phuongng1010.github.io/Dayflow_AID_Phuong/ (công khai, GitHub Pages; app chạy thật, luồng, Inspect). Trong Clearer còn có [artifact Dayflow · Handoff](https://claude.ai/artifact/9r9WEkFM7L95EkeQHKX9Nu). Chạy tại máy: mở `index.html`.
+**Xem handoff:** https://phuongng1010.github.io/Dayflow_AID_Phuong/ (công khai, GitHub Pages; app chạy thật, luồng, Inspect). Chạy tại máy: mở `index.html`.
 
 ## Tính năng
 
@@ -34,7 +34,7 @@ Dayflow/
 │   ├── base/            Base ds-: icon, component dùng chung
 │   └── snowflake/       components/ (Snowflake sf-, riêng Dayflow) · templates/ (tpl-, đợt 2)
 ├── handoff/             nội dung handoff: app chạy thật (app/) · luồng, nguồn, đối chiếu (flows/)
-├── platform/            trang trưng bày: 6 tab · Inspect · artifact Dayflow · Handoff (mở index.html)
+├── platform/            trang trưng bày: 6 tab · Inspect · đăng ở GitHub Pages (mở index.html ở gốc)
 ├── planning/            danh sách màn cần vẽ, tiến độ
 ├── decisions/           sổ quyết định (ADR)
 ├── sources/             file thô, chỉ đọc

@@ -1,4 +1,4 @@
-/* Test đường dẫn: file nạp trong platform/index.html có thật, thứ tự tầng, artifact-entry, cây thư mục design-system theo tầng,
+/* Test đường dẫn: file nạp trong platform/index.html có thật, thứ tự tầng, trang gốc index.html, cây thư mục design-system theo tầng,
    không còn nhắc đường dẫn cũ. Chạy: node scripts/test/test-duong-dan.js */
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
@@ -16,8 +16,8 @@ const tang = (list, order) => { const i = order.map((f) => at(list, f)); return 
 ok(tang(css, ['tokens/tokens.css', 'base/base.css', 'snowflake/components/snowflake.css', 'snowflake/templates/tab-screen.css', 'handoff/app/app.css', 'platform.css']), 'CSS: tokens → base → snowflake → templates → app → platform');
 ok(tang(js, ['base/icons.js', 'base/base.js', 'snowflake/components/snowflake.js', 'snowflake/templates/tab-screen.js', 'handoff/flows/luong.js', 'handoff/app/state.js', 'handoff/screens/phu-tro.js', 'handoff/screens/scr-01-danh-sach-viec.js', 'handoff/app/view.js', 'chon-phan-tu.js', 'platform.js']), 'JS: icons → base → snowflake → templates → handoff (state → màn → view) → platform');
 ok(at(js, 'chon-phan-tu.js') > at(js, 'flows/nguon.js'), 'chon-phan-tu.js nạp sau nguon.js');
-const ent = fs.readFileSync(ROOT + '/platform/artifact-entry.html', 'utf8');
-ok(/location\.replace\('platform\/index\.html' \+ location\.hash\)/.test(ent), 'artifact-entry chuyển sang platform/index.html, giữ #…');
+const ent = fs.readFileSync(ROOT + '/index.html', 'utf8');
+ok(/location\.replace\('platform\/index\.html' \+ location\.hash\)/.test(ent), 'index.html gốc chuyển sang platform/index.html, giữ #…');
 
 console.log('== Cây thư mục design-system theo tầng ==');
 const ls = (d) => fs.readdirSync(ROOT + '/' + d).filter((n) => !n.startsWith('.')).sort();

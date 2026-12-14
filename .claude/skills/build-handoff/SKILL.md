@@ -23,7 +23,7 @@ Màn làm thẳng bằng code. Không qua Figma. Không thêm tính năng ngoài
 | Chữ trên UI | SRS mục 9 (MSG), lấy **nguyên văn**; từ ngữ theo `context/glossary.md` |
 | Component có sẵn | `design-system/CLAUDE.md` (tầng, quy ước) và `design-system/_generated/dung-o-dau.md` (component → tầng → luồng → màn) |
 | Cách app chạy | `handoff/CLAUDE.md` |
-| Trang, Inspect, publish | `platform/CLAUDE.md` |
+| Trang, Inspect, đăng GitHub Pages | `platform/CLAUDE.md` |
 
 Không đọc: PRD (trừ khi SRS thiếu), `_archive/`, research (chỉ mở khi cần dẫn chứng bố cục).
 
@@ -65,5 +65,5 @@ Không đọc: PRD (trừ khi SRS thiếu), `_archive/`, research (chỉ mở kh
 
 - Cột **Handoff** trong `planning/01-danh-sach-man.md`: `Đang`; chỉ `Xong` khi người dùng đã duyệt.
 - Lệch SRS hoặc tự đặt → ghi `decisions/`, không lệch âm thầm.
-- Publish lại artifact Dayflow · Handoff theo bảng trong `platform/CLAUDE.md`.
+- Commit rồi `git push` lên `main`: GitHub Pages tự cập nhật sau khoảng 1 phút (xem `platform/CLAUDE.md`). Không dùng artifact.
 - Báo người dùng: link `#app-…` của từng trạng thái, component mới cần duyệt, những gì chưa làm.

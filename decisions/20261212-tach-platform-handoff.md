@@ -1,3 +1,5 @@
+Bị thay bởi (phần publish artifact): [20261214-dang-github-pages-bo-artifact.md](20261214-dang-github-pages-bo-artifact.md)
+
 Bị thay bởi (phần trang và khung trang trong `handoff/`, nay ở `platform/`): [20261213-tach-platform-chia-snowflake.md](20261213-tach-platform-chia-snowflake.md)
 
 # Tách platform handoff ra `handoff/`

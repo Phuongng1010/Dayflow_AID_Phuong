@@ -1,3 +1,5 @@
+Bị thay bởi (phần publish artifact): [20261214-dang-github-pages-bo-artifact.md](20261214-dang-github-pages-bo-artifact.md)
+
 Bị thay bởi (phần chia Snowflake theo luồng): [20261213-cau-truc-tang-design-system.md](20261213-cau-truc-tang-design-system.md)
 
 # Tách platform ra gốc, chia Snowflake theo luồng
